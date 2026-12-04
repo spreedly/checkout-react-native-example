@@ -286,7 +286,7 @@ Filter the Xcode console by `Spreedly` to see SDK log output.
 The SDK sends diagnostic telemetry to Spreedly by default (see [Diagnostic telemetry](unified_privacy.md#diagnostic-telemetry)). This telemetry is not available in your own tools. To check SDK behavior during testing:
 
 1. **Turn on SDK console logs** -- SDK console output is off by default. While testing, call `SpreedlyCore.setLogLevel(LogLevel.DEBUG)` and read the logs in Logcat or the Xcode console as shown above. This doesn't change telemetry.
-2. **Test with telemetry reduced** -- If your app will ship with `SpreedlyCore.setDatadogLogLevel(LogLevel.ERROR)`, test with the same setting. See [Integration Guide — Telemetry and logging](integration_guide.md#telemetry-and-logging).
+2. **Test with telemetry reduced or off** -- If your app will ship with `SpreedlyCore.setDatadogLogLevel(LogLevel.ERROR)` or `LogLevel.NONE`, test with the same setting. See [Integration Guide — Telemetry and logging](integration_guide.md#telemetry-and-logging).
 3. **Contacting Spreedly support** -- Include the approximate time (UTC), platform and OS version, SDK version and your environment key, so Spreedly can find the matching telemetry.
 
 ## Running the Example App
@@ -312,4 +312,4 @@ The example app includes screens for: Express Checkout (Payment Bottom Sheet), H
 - [Security](security.md) -- Screenshot protection,, data handling, PCI compliance and vulnerability reporting policy
 - [Security](security.md) -- Screen capture protection via `ScreenSecurity`
 - [Hosted Fields — PAN display and field state](hosted_fields_guide.md#pan-display-masking-and-hosted-field-snapshots) -- Merchant-safe field callbacks
-- [Integration Guide -- Telemetry and logging](integration_guide.md#telemetry-and-logging) -- Reduce SDK telemetry
+- [Integration Guide -- Telemetry and logging](integration_guide.md#telemetry-and-logging) -- Reduce or turn off SDK telemetry

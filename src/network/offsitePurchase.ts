@@ -1,14 +1,13 @@
 import { logError, logInfo } from '@spreedly/react-native-checkout';
-import Config from 'react-native-config';
-
-const OFFSITE_PURCHASE_API_URL =
-  Config.API_BASE_URL + '/api/v1/offsite-purchase';
+import { backendFetch } from './sampleBackend/backendFetch';
+import { backendUrl, redirectUrlForBackend } from './sampleBackend/config';
 
 export interface OffsitePurchaseParams {
   gateway: string;
   payment_method_token: string;
   amount: number;
   currency_code: string;
+  /** Left out of the request when `SPREEDLY_OMIT_REDIRECT_URL` is on. */
   redirect_url: string;
   callback_url: string;
 }
@@ -51,20 +50,26 @@ export async function offsitePurchase(
     payment_method_token: payment_method_token,
     amount: amount,
     currency_code: currency_code,
-    redirect_url: redirect_url,
     callback_url: callback_url,
     channel: 'app',
   };
+  const effectiveRedirectUrl = redirectUrlForBackend(redirect_url);
+  if (effectiveRedirectUrl) {
+    requestBody.redirect_url = effectiveRedirectUrl;
+  }
 
   try {
-    const response = await fetch(OFFSITE_PURCHASE_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-      body: JSON.stringify(requestBody),
-    });
+    const response = await backendFetch(
+      backendUrl('/api/v1/offsite-purchase'),
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify(requestBody),
+      }
+    );
 
     const data: OffsitePurchaseResponse = await response.json();
 

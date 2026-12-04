@@ -26,11 +26,22 @@ The SDK ships a privacy manifest (`PrivacyInfo.xcprivacy`) in its `SpreedlyCheck
 - File Timestamp API (C617.1) - Non-user-facing functionality
 - System Boot Time API (35F9.1) - Non-user-facing functionality
 
-**Data Collection:**
+**Data Collection** (`NSPrivacyCollectedDataTypes`, all with Tracking: No):
 
-- None declared. Part 2 lists the App Store Connect answers for the data the SDK collects.
+| Data type             | Linked to user | Purpose           | What it covers                                                                         |
+| --------------------- | -------------- | ----------------- | -------------------------------------------------------------------------------------- |
+| Payment Info          | Yes            | App Functionality | Card or bank account details sent to Spreedly for tokenization                         |
+| Name                  | Yes            | App Functionality | Cardholder or account holder name your app passes to the SDK                           |
+| Email Address         | Yes            | App Functionality | Email your app passes to the SDK, if any                                               |
+| Phone Number          | Yes            | App Functionality | Phone number your app passes to the SDK, if any                                        |
+| Physical Address      | Yes            | App Functionality | Billing or shipping address your app passes to the SDK, if any                         |
+| Other Diagnostic Data | No             | App Functionality | [Diagnostic telemetry](unified_privacy.md#diagnostic-telemetry): flow and error events |
+| Performance Data      | No             | App Functionality | Diagnostic telemetry: request and flow durations                                       |
+| Product Interaction   | No             | Analytics         | Diagnostic telemetry: payment form field focus and blur (field type only)              |
 
-The diagnostic telemetry is not linked to the user's identity and is used only for SDK reliability monitoring. Declare it in App Store Connect because Datadog retains the events: flow and error events as other diagnostic data, durations as performance data, and field focus and blur events as product interaction.
+Xcode combines these declarations into your app's privacy report.
+
+The diagnostic telemetry is not linked to the user's identity and is used only for SDK reliability monitoring. It is declared because Datadog retains the events: flow and error events as other diagnostic data, durations as performance data, and field focus and blur events as product interaction. Other diagnostic data also covers the versions `initSdk` adds to each event: your app's React Native version (`rn_version`) and the `@spreedly/react-native-checkout` version (`rn_sdk_version`). These need no extra declaration.
 
 **Tracking:**
 
@@ -39,7 +50,9 @@ The diagnostic telemetry is not linked to the user's identity and is used only f
 ### Integration
 
 - The privacy manifest is bundled with the SDK through CocoaPods; you don't add it to your app
+- The native Spreedly iOS frameworks the SDK depends on (1.8.0+) ship their own `PrivacyInfo.xcprivacy` too; Xcode merges every manifest in your app into one privacy report, so overlapping declarations are expected
 - Your app may need its own manifest for app-specific APIs
+- The optional payment packages bring native frameworks with their own manifests and extra data types. In 1.8.0: Braintree (`@spreedly/react-native-checkout-braintree-apm`) also declares precise and coarse location and device ID; Stripe APM and Stripe Radar declare payment info and product interaction linked to the user. If you install one of them, include its declarations in your App Store labels; to see everything your app ships, archive it and choose Generate Privacy Report on the archive in Xcode's Organizer
 
 ---
 
@@ -84,7 +97,7 @@ App Store privacy labels cover data collected by the third-party SDKs an app inc
 - Used for Tracking: No
 - Purpose: Analytics
 
-Telemetry is on by default. Lowering it with `SpreedlyCore.setDatadogLogLevel(LogLevel.ERROR)` (see [Telemetry and logging](integration_guide.md#telemetry-and-logging)) reduces what is sent but does not stop it, so keep the Diagnostics and Usage Data types above declared. Datadog may record the IP address of the upload.
+Telemetry is on by default. If you turn it off with `SpreedlyCore.setDatadogLogLevel(LogLevel.NONE)` before `initSdk` (see [Telemetry and logging](integration_guide.md#telemetry-and-logging)), the SDK no longer collects the Diagnostics and Usage Data types above. Datadog may record the IP address of the upload.
 
 ### Section 2: Third Parties
 
@@ -116,8 +129,8 @@ Data the SDK sends to Spreedly is declared as collected data in Section 1. Payme
 - [ ] Purpose listed as "App Functionality" for Payment Info
 - [ ] Linked to user marked as "Yes" for Payment Info
 - [ ] Contact Info types your app passes to the SDK declared (Linked: Yes)
-- [ ] Other Diagnostic Data and Performance Data declared (Linked: No, App Functionality)
-- [ ] Product Interaction declared (Linked: No, Analytics)
+- [ ] Other Diagnostic Data and Performance Data declared (Linked: No, App Functionality), unless you turned telemetry off
+- [ ] Product Interaction declared (Linked: No, Analytics), unless you turned telemetry off
 
 **Note:** App Store privacy disclosures are the responsibility of the app developer; review them with your compliance team.
 

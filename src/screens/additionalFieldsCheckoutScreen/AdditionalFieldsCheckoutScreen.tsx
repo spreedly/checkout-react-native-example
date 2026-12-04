@@ -34,6 +34,7 @@ import CustomField from '../../components/customField/CustomField';
 import CustomCheckbox from '../../components/customCheckbox/CustomCheckbox';
 import ErrorView from '../../components/errorView/ErrorView';
 import { retainCVV } from '../../network/retainCvv';
+import { withSampleAppOwner } from '../../network/sampleBackend/sampleAppOwner';
 import { navigateToNextField } from '../../utils/FocusUtils';
 
 interface BasicCheckoutScreenProps {}
@@ -389,10 +390,10 @@ const AdditionalFieldsCheckoutScreen: React.FC<
     // Submit checkout
     const outcome = await submitCheckout(fields, {
       additionalFields: additionalFieldsData,
-      metadata: {
-        // This is just for an example to show how to send metadata.
+      // Adds the retain-ownership tag for the hosted sample backend.
+      metadata: withSampleAppOwner({
         orderId: '123',
-      },
+      }),
     });
     const mapped = mapPaymentResult(outcome);
 

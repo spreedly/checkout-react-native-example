@@ -35,6 +35,7 @@ import CustomButton from '../../components/customButton/CustomButton';
 import CustomCheckbox from '../../components/customCheckbox/CustomCheckbox';
 import ErrorView from '../../components/errorView/ErrorView';
 import { retainCVV } from '../../network/retainCvv';
+import { withSampleAppOwner } from '../../network/sampleBackend/sampleAppOwner';
 import { navigateToNextField } from '../../utils/FocusUtils';
 
 interface CustomThemeCheckoutFormProps {}
@@ -110,7 +111,7 @@ const CustomThemeCheckoutForm: React.FC<CustomThemeCheckoutFormProps> = () => {
     setIsSubmitting(true);
     try {
       const outcome = await submitCheckout(fields, {
-        metadata: { orderId: '123' },
+        metadata: withSampleAppOwner({ orderId: '123' }),
       });
 
       const mapped = mapPaymentResult(outcome);

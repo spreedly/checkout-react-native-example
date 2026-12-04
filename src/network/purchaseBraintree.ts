@@ -1,11 +1,11 @@
 import { logError, logInfo } from '@spreedly/react-native-checkout';
-import Config from 'react-native-config';
-
-const BRAINTREE_PURCHASE_API_URL =
-  Config.API_BASE_URL + '/api/v1/create-purchase';
+import { backendFetch } from './sampleBackend/backendFetch';
+import { backendUrl, redirectUrlForBackend } from './sampleBackend/config';
 
 const getBraintreeConfirmUrl = (transactionToken: string) =>
-  `${Config.API_BASE_URL}/api/v1/transactions/${transactionToken}/confirm`;
+  backendUrl(
+    `/api/v1/transactions/${encodeURIComponent(transactionToken)}/confirm`
+  );
 
 export type BraintreePaymentMethodType = 'paypal' | 'venmo';
 
@@ -13,6 +13,7 @@ export interface BraintreePurchaseParams {
   amount: number;
   currency_code: string;
   payment_method_type: BraintreePaymentMethodType;
+  /** Left out of the request when `SPREEDLY_OMIT_REDIRECT_URL` is on. */
   redirect_url: string;
   callback_url: string;
 }
@@ -73,13 +74,14 @@ export async function purchaseBraintreeAPM(
     callback_url,
   } = params;
 
+  const effectiveRedirectUrl = redirectUrlForBackend(redirect_url);
   const requestBody = {
     gateway: 'braintree',
     transaction: {
       amount,
       currency_code,
       channel: 'app',
-      redirect_url,
+      ...(effectiveRedirectUrl ? { redirect_url: effectiveRedirectUrl } : {}),
       callback_url,
       payment_method: {
         payment_method_type,
@@ -94,12 +96,12 @@ export async function purchaseBraintreeAPM(
     amount,
     currency_code,
     payment_method_type,
-    redirect_url,
+    hasRedirectUrl: !!effectiveRedirectUrl,
     callback_url,
   });
 
   try {
-    const response = await fetch(BRAINTREE_PURCHASE_API_URL, {
+    const response = await backendFetch(backendUrl('/api/v1/create-purchase'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -168,14 +170,17 @@ export async function confirmBraintreeAPM(
   });
 
   try {
-    const response = await fetch(getBraintreeConfirmUrl(transaction_token), {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-      },
-      body: JSON.stringify(requestBody),
-    });
+    const response = await backendFetch(
+      getBraintreeConfirmUrl(transaction_token),
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: JSON.stringify(requestBody),
+      }
+    );
 
     const data = await response.json();
 

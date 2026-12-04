@@ -79,7 +79,14 @@ On iOS, the SDK listens on the dedicated recache result stream (`subscribeToReca
 
 ## Android recache payloads
 
-On Android, `onRecacheResult` completions may include `paymentMethodUpdatedAt` and optional `shouldRetain` (from `transaction.retained`). User-cancel results emit `status: 'canceled'`.
+On Android, `onRecacheResult` completions may include `paymentMethodUpdatedAt` and optional `shouldRetain` (from `transaction.retained`).
+
+## Cancel events
+
+When the user closes the recache UI without completing it, `onRecacheResult` emits `{ status: 'canceled' }` at most once per session. A session that already emitted `completed` or `failed` does not also emit `canceled`.
+
+- **Android:** Cancel button and dismissing the sheet.
+- **iOS:** Cancel button and swiping the bottom sheet down. The Cancel button's `canceled` event comes from the native iOS SDK and requires checkout-ios-package 1.8.0 or later.
 
 ## How It Works
 
@@ -219,6 +226,16 @@ const handleRecacheCVV = () => {
 | `theme`            | `BaseThemeConfig`              | No       | Light palette hook for Compose / UIKit overlays                                                                                                |
 | `darkTheme`        | `BaseThemeConfig`              | No       | Dark palette counterpart when runtime is dark                                                                                                  |
 
+> **Theme placement:** pass `theme` and `darkTheme` inside `config`. Earlier versions typed them at the root of the options passed to `recachePaymentMethod`; that form is **deprecated** but still applied when `config` doesn't define the same key. If both are set, `config.theme` / `config.darkTheme` win.
+>
+> ```typescript
+> SpreedlyCore.recachePaymentMethod({
+>   paymentMethodToken,
+>   config: { cardInfo, theme: lightTheme, darkTheme }, // ✅ preferred
+>   // theme: lightTheme,                               // ⚠️ deprecated
+> });
+> ```
+
 `allowBlankName`, **`allowExpiredDate`**, and **`allowBlankDate`** live next to **`cardInfo`** on the **`config`** object forwarded to **`SpreedlyCore.recachePaymentMethod`**. Prefer matching whatever validation posture you advertise on first-time Hosted or Express Checkout so customers see consistent logic.
 
 Independent **global relaxations** (**`ALLOW_BLANK_NAME`**, etc.) remain available through **`SpreedlyCore.setParam`** per the Hosted and Integration guides; treat recache **`config`** flags as UX-scoped knobs for this flow only.
@@ -238,13 +255,13 @@ For a capability map—including recache reminders—see **[Hosted Fields and Ex
 
 Using `mapPaymentResult()` helper:
 
-| `mapped.kind`  | Properties                                 | When It Occurs      |
-| -------------- | ------------------------------------------ | ------------------- |
-| `'initial'`    | none                                       | UI first shown      |
-| `'canceled'`   | none                                       | User cancels        |
-| `'success'`    | `token: string`                            | CVV update succeeds |
-| `'failed'`     | `message: string`<br/>`errorType?: string` | Error occurs        |
-| `'validation'` | `message: string`                          | Validation fails    |
+| `mapped.kind`  | Properties                                 | When It Occurs                                     |
+| -------------- | ------------------------------------------ | -------------------------------------------------- |
+| `'initial'`    | none                                       | UI first shown                                     |
+| `'canceled'`   | none                                       | User cancels (see [Cancel events](#cancel-events)) |
+| `'success'`    | `token: string`                            | CVV update succeeds                                |
+| `'failed'`     | `message: string`<br/>`errorType?: string` | Error occurs                                       |
+| `'validation'` | `message: string`                          | Validation fails                                   |
 
 ### Event Handling
 

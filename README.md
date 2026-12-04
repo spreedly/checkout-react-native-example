@@ -4,7 +4,7 @@
 
 **Demonstration only — not for production.** This sample app shows integration patterns for the [Spreedly Checkout React Native SDK](https://github.com/spreedly/checkout-react-native-packages). Do not ship it as-is to end users.
 
-Synced from SDK release **1.4.0** (tag `v1.4.0`).
+Synced from SDK release **1.5.0** (tag `v1.5.0`).
 
 This example demonstrates payment flows using the Spreedly Checkout SDK, including card payments, 3D Secure, offsite payments, Stripe APM, Stripe Radar, Click to Pay, Braintree, EBANX, and ACH.
 
@@ -14,7 +14,7 @@ This example demonstrates payment flows using the Spreedly Checkout SDK, includi
 
 - [React Native environment](https://reactnative.dev/docs/set-up-your-environment) set up
 - Node.js 20+
-- Xcode 15.4+ (iOS)
+- Xcode 27.0+ (iOS)
 - GitHub account with access to Spreedly private packages
 - GitHub Personal Access Token with `read:packages` scope (export as `GITHUB_TOKEN` in your shell; do not commit tokens)
 
@@ -91,7 +91,7 @@ Merchant docs are under [`/docs/`](/docs/README.md). Guides below match files sy
 
 - **React Native**: 0.79+
 - **Node**: 20+
-- **Xcode**: 15.4+
+- **Xcode**: 27.0+
 - **Android**: minSdk 26 (Android 8.0+), targetSdk 34, compileSdk 36
 - **iOS**: 15.1+
 - **Architectures**: Legacy and New Architecture (Fabric/TurboModules)

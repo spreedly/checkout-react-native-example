@@ -47,6 +47,7 @@ import { submitCheckout } from '../../utils/CheckoutUtil';
 import CustomCheckbox from '../../components/customCheckbox/CustomCheckbox';
 import ErrorView from '../../components/errorView/ErrorView';
 import { retainCVV } from '../../network/retainCvv';
+import { withSampleAppOwner } from '../../network/sampleBackend/sampleAppOwner';
 import { navigateToNextField } from '../../utils/FocusUtils';
 import BasicCheckoutFieldStateInspector from './BasicCheckoutFieldStateInspector';
 import AdditionalFieldCatalogueCards from '../../components/additionalFieldCatalogue/AdditionalFieldCatalogueCards';
@@ -453,7 +454,7 @@ const BasicCheckoutScreen: React.FC = () => {
       // SDK into showing field-level errors. Bailing here leaves only the banner.
 
       const outcome = await submitCheckout(fields, {
-        metadata: { orderId: '123' },
+        metadata: withSampleAppOwner({ orderId: '123' }),
         ...(eligibleForCardUpdater ? { eligibleForCardUpdater: true } : {}),
       });
       const mapped = mapPaymentResult(outcome);

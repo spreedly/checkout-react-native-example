@@ -1,5 +1,10 @@
 import { logError, logInfo } from '@spreedly/react-native-checkout';
-import Config from 'react-native-config';
+import { backendFetch } from './sampleBackend/backendFetch';
+import {
+  backendUrl,
+  omitsRedirectUrl,
+  redirectUrlForBackend,
+} from './sampleBackend/config';
 
 /**
  * Parameters for Stripe APM purchase request
@@ -26,7 +31,7 @@ export interface StripeAPMPurchaseParams {
   apm_types: string[];
 
   /**
-   * Redirect URL for redirect-based APMs
+   * Redirect URL for redirect-based APMs; left out when `SPREEDLY_OMIT_REDIRECT_URL` is on.
    */
   redirect_url: string;
 
@@ -138,15 +143,16 @@ export async function purchaseStripeAPM(
     throw new Error('At least one APM type is required');
   }
 
-  if (!redirect_url) {
+  if (!redirect_url && !omitsRedirectUrl()) {
     throw new Error('Redirect URL is required');
   }
+  const effectiveRedirectUrl = redirectUrlForBackend(redirect_url);
 
   if (!callback_url) {
     throw new Error('Callback URL is required');
   }
 
-  const purchaseUrl = Config.API_BASE_URL + '/api/v1/create-purchase';
+  const purchaseUrl = backendUrl('/api/v1/create-purchase');
 
   const transaction: Record<string, unknown> = {
     payment_method: {
@@ -156,9 +162,11 @@ export async function purchaseStripeAPM(
     amount,
     currency_code,
     channel,
-    redirect_url,
     callback_url,
   };
+  if (effectiveRedirectUrl) {
+    transaction.redirect_url = effectiveRedirectUrl;
+  }
 
   if (radarSessionId?.trim()) {
     transaction.gateway_specific_fields = {
@@ -178,11 +186,11 @@ export async function purchaseStripeAPM(
     amount,
     currency_code,
     apm_types,
-    redirect_url,
+    hasRedirectUrl: !!effectiveRedirectUrl,
   });
 
   try {
-    const response = await fetch(purchaseUrl, {
+    const response = await backendFetch(purchaseUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

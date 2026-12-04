@@ -1,6 +1,11 @@
-import Config from 'react-native-config';
 import { logError, logInfo } from '@spreedly/react-native-checkout';
 import { HttpRequestError, httpErrorFromResponse } from '../utils/httpError';
+import { backendFetch } from './sampleBackend/backendFetch';
+import { backendUrl, usesHostedSampleBackend } from './sampleBackend/config';
+import {
+  type StoredPaymentMethod,
+  getSavedPaymentMethods,
+} from './sampleBackend/savedPaymentMethodsStore';
 
 export interface PaymentMethod {
   id: string;
@@ -26,17 +31,35 @@ function formatCardType(cardType: string): string {
   return cardTypeMap[cardType.toLowerCase()] || cardType;
 }
 
+function fromStored(card: StoredPaymentMethod): PaymentMethod {
+  return {
+    id: card.token,
+    paymentMethodToken: card.token,
+    lastFourDigits: card.lastFourDigits,
+    cardType: formatCardType(card.cardType),
+    cardBrand: card.cardType.toLowerCase(),
+    expiryMonth: String(card.month).padStart(2, '0'),
+    expiryYear: String(card.year),
+  };
+}
+
+/** The hosted sample backend has no list endpoint, so its cards come from this session's retains. */
 export async function fetchPaymentMethods(): Promise<PaymentMethod[]> {
+  if (usesHostedSampleBackend()) {
+    const cards = getSavedPaymentMethods().map(fromStored);
+    logInfo('PaymentMethods', 'Loaded payment methods saved on this device', {
+      count: cards.length,
+    });
+    return cards;
+  }
+
   try {
-    const response = await fetch(
-      `${Config.API_BASE_URL}/api/v1/payment_methods`,
-      {
-        method: 'GET',
-        headers: {
-          Accept: 'application/json',
-        },
-      }
-    );
+    const response = await backendFetch(backendUrl('/api/v1/payment_methods'), {
+      method: 'GET',
+      headers: {
+        Accept: 'application/json',
+      },
+    });
 
     if (!response.ok) {
       const error = await httpErrorFromResponse(

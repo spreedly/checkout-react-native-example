@@ -25,7 +25,7 @@ Payment apps must never hardcode signing secrets, store payment tokens in AsyncS
 | React          | 18.2+                                                        |
 | Node.js        | 18+                                                          |
 | Android minSdk | **26** (target 34, compile 36)                               |
-| iOS            | 15.1+, Xcode 15+                                             |
+| iOS            | 16.0+, Xcode 27+                                             |
 
 **Spreedly credentials:**
 
@@ -35,7 +35,7 @@ Payment apps must never hardcode signing secrets, store payment tokens in AsyncS
 **GitHub Packages (npm install):**
 
 - GitHub username and a [Personal Access Token](https://github.com/settings/tokens) with **`read:packages`**
-- Set `GITHUB_USERNAME` and `GITHUB_TOKEN` before `yarn`/`npm` install and Android Gradle sync (project-root `.env` or `~/.gradle/gradle.properties`)
+- Set `GITHUB_USERNAME` and `GITHUB_TOKEN` before `yarn`/`npm` install and Android Gradle sync. See [Build credentials](#build-credentials).
 
 Native Android/iOS artifacts resolve via `spreedly_github_setup.gradle` and `init_spreedly_checkout_pods()` — you do not need separate access requests for `checkout-ios-package` or `checkout-android-maven`.
 
@@ -74,16 +74,43 @@ Templates ship in `node_modules/@spreedly/react-native-checkout/templates/` afte
 
 ## 2. Environment variables
 
-Create a project-root `.env` (add to `.gitignore`):
+### Build credentials
+
+`GITHUB_USERNAME` and `GITHUB_TOKEN` (a token with `read:packages`) are needed only while installing and building, to download Spreedly packages. Where you keep them is up to your team. The SDK reads them from any of these:
+
+| Where                               | Read by                    | Notes                                                                                                                                                                                                                        |
+| ----------------------------------- | -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Shell environment** (recommended) | npm / yarn install, Gradle | Works for every setup, including CI (set them as secret environment variables on the build step).                                                                                                                            |
+| `~/.gradle/gradle.properties`       | Gradle only                | Useful when Android Studio is opened from the Dock or Finder, because it doesn't read your shell profile. npm / yarn still need the shell variable.                                                                          |
+| Project-root `.env`                 | Gradle only                | **Only if nothing bundles that file into your app.** react-native-config and similar tools compile every `.env` value into the APK and IPA, where anyone with the app can read it. npm / yarn still need the shell variable. |
+
+**Set them in your shell (macOS, zsh):**
+
+1. Create a [classic token](https://github.com/settings/tokens) with only **`read:packages`**. If your GitHub organization uses SSO, click **Configure SSO → Authorize** for it.
+2. Open your shell profile: `open -e ~/.zshrc` (bash: `~/.bash_profile`).
+3. Add these lines and save:
+
+   ```bash
+   export GITHUB_USERNAME=your_github_username
+   export GITHUB_TOKEN=your_github_token
+   ```
+
+4. Reload it with `source ~/.zshrc`, or open a new terminal.
+5. Check it's set without printing the token: `echo ${GITHUB_TOKEN:0:4}`
+6. Run `yarn install`, `pod install` and your Android or iOS build from that terminal. To use Android Studio, start it from the same terminal (`open -a "Android Studio"`) or also add the two values to `~/.gradle/gradle.properties`.
+
+On Windows, set them as user environment variables instead. To change the token later, edit the same lines and reload.
+
+### App configuration
+
+Values your app passes to the SDK can live wherever your app keeps its config, for example a project-root `.env` (add to `.gitignore`):
 
 ```bash
-GITHUB_USERNAME=your_github_username
-GITHUB_TOKEN=your_github_pat_with_read_packages
 SPREEDLY_ENVIRONMENT_KEY=your_environment_key
 FORTER_SITE_ID=   # optional; leave empty if not using Forter
 ```
 
-> **Installing `@spreedly/react-native-checkout-threeds`?** Android also needs `FORTER_USERNAME` and `FORTER_PASSWORD` in this `.env` — see [Android 3DS Maven credentials](#android-3ds-maven-credentials) below. Without them, the Android Gradle build fails resolving the `forter3ds` dependency.
+> **Installing `@spreedly/react-native-checkout-threeds`?** Android also needs `FORTER_USERNAME` and `FORTER_PASSWORD` as build credentials. See [Android 3DS Maven credentials](#android-3ds-maven-credentials) below. Without them, the Android Gradle build fails resolving the `forter3ds` dependency.
 
 ---
 
@@ -103,6 +130,9 @@ yarn add @spreedly/react-native-checkout-stripe-apm
 
 # Android 3DS only (Global Forter + Gateway-Specific). Not required on iOS.
 yarn add @spreedly/react-native-checkout-threeds
+
+# Google Pay: Android only, not available on iOS (safe to install; it does nothing on iOS).
+yarn add @spreedly/react-native-checkout-google-pay
 ```
 
 > **Android:** `checkout-threeds` pulls in Forter's `forter3ds` native SDK. You must set `FORTER_USERNAME` and `FORTER_PASSWORD` before running Gradle sync/build — see [Android 3DS Maven credentials](#android-3ds-maven-credentials).
@@ -142,11 +172,27 @@ import type {
   BraintreeAPMCheckoutConfig,
   BraintreeAPMResult,
 } from '@spreedly/react-native-checkout-braintree-apm';
+
+// Android only: Google Pay is not available on iOS.
+import {
+  GooglePay,
+  GooglePayButton,
+} from '@spreedly/react-native-checkout-google-pay';
+import type {
+  GooglePayCheckoutConfig,
+  GooglePayPaymentResult,
+} from '@spreedly/react-native-checkout-google-pay';
 ```
 
 ---
 
 ## 4. iOS setup
+
+The Spreedly iOS frameworks (1.8.0) require **iOS 16.0** and **Xcode 27+**. React Native's default Podfile platform is 15.1, so set the platform at the top of `ios/Podfile`, or `pod install` fails with "required a higher minimum deployment target":
+
+```ruby
+platform :ios, '16.0'
+```
 
 Add to `ios/Podfile` (do not replace your existing file):
 
@@ -174,7 +220,7 @@ cd ios && bundle install && bundle exec pod install && cd ..
 - `CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES` (fixes non-modular include errors)
 - Disables Xcode 17+ explicit modules (`SWIFT_ENABLE_EXPLICIT_MODULES` / `CLANG_ENABLE_EXPLICIT_MODULES`), which otherwise causes "file not found" errors on clean builds against Spreedly's XCFrameworks
 - Pins `-Onone` / `wholemodule` for all Stripe pods, working around a Swift 6.2.1+ compiler crash in StripeCore (only relevant if Stripe APM is installed)
-- Strips prebuilt Spreedly `.swiftmodule` / `.swiftdoc` / `.abi.json` artifacts (keeps `.swiftinterface`) so a newer local Xcode (for example Swift **6.3.3**) can consume XCFrameworks built with an older patch (for example **6.3.2**) via library evolution
+- Strips prebuilt Spreedly `.swiftmodule` / `.swiftdoc` / `.abi.json` artifacts (keeps `.swiftinterface`) so a newer Xcode 27.x patch release can consume the XCFrameworks via library evolution
 
 After upgrading Xcode, run `pod install`, then clean DerivedData if you still see `this SDK is not supported by the compiler`.
 
@@ -252,17 +298,17 @@ subprojects { subproject ->
 
 `@spreedly/react-native-checkout-threeds` depends on `com.spreedly:checkout-threeds`, which pulls in Forter's native `forter3ds` artifact from Forter's private Maven repository (`https://mobile-sdks.forter.com/android`). Gradle needs credentials to resolve it — **without them the Android build fails at dependency resolution.**
 
-Add to your project-root `.env` (same file as `GITHUB_USERNAME`/`GITHUB_TOKEN`):
+Set them the same way as `GITHUB_USERNAME`/`GITHUB_TOKEN`: as shell environment variables or in `~/.gradle/gradle.properties`, not in a `.env` your app compiles in.
 
 ```bash
-FORTER_USERNAME=<forter-maven-username>
-FORTER_PASSWORD=<forter-maven-password>
+export FORTER_USERNAME=<forter-maven-username>
+export FORTER_PASSWORD=<forter-maven-password>
 ```
 
 - Get these from your Spreedly representative — they're separate from `FORTER_SITE_ID` (the runtime fraud-signal ID passed to `initSdk`).
 - Required only when `@spreedly/react-native-checkout-threeds` is installed. Card-only Android apps that skip the threeds package don't need them.
-- `spreedly_github_setup.gradle` (in `@spreedly/react-native-checkout/scripts/`) reads `FORTER_USERNAME`/`FORTER_PASSWORD` from `.env` (or the environment) and registers the Forter Maven repository only when both are present and the threeds package is installed — no manual `build.gradle` edits needed.
-- Treat these as secrets: never commit them, never log them, and keep `.env` in `.gitignore`.
+- `spreedly_github_setup.gradle` (in `@spreedly/react-native-checkout/scripts/`) reads `FORTER_USERNAME`/`FORTER_PASSWORD` from the environment or `~/.gradle/gradle.properties` (a project `.env` also still works) and registers the Forter Maven repository only when both are present and the threeds package is installed — no manual `build.gradle` edits needed.
+- Treat these as secrets: never commit them, never log them, and never put them in a `.env` that is compiled into the app.
 
 **Verify:**
 
@@ -533,7 +579,20 @@ See [Express Checkout — Error handling](express_checkout_guide.md#error-handli
 
 The SDK sends operational telemetry to Datadog **by default**, so Spreedly can monitor SDK health and failures. You don't need to configure anything for it to run. Card numbers, CVV and expiry dates are never sent. For the full list of what is sent, see [Unified Privacy — Diagnostic telemetry](unified_privacy.md#diagnostic-telemetry).
 
-### Reduce telemetry
+### Versions sent with telemetry
+
+`initSdk` adds two attributes to every Datadog event, on Android and iOS, so Spreedly can match an issue to your setup:
+
+| Attribute        | Value                                                 |
+| ---------------- | ----------------------------------------------------- |
+| `rn_version`     | Your app's React Native version, for example `0.79.2` |
+| `rn_sdk_version` | Your `@spreedly/react-native-checkout` version        |
+
+You set nothing: core reads both values and passes them to the native SDK (Android SDK 1.6.0+, iOS SDK 1.8.0+). They go to Datadog only, never to Spreedly Core, and stop with the rest of the telemetry when you use `LogLevel.NONE`.
+
+On Android, the native SDK sends your **complete** environment key with telemetry (earlier versions sent the first 4 characters). The environment key is a public identifier, not a secret.
+
+### Reduce or turn off telemetry
 
 Use `SpreedlyCore.setDatadogLogLevel`:
 
@@ -541,18 +600,19 @@ Use `SpreedlyCore.setDatadogLogLevel`:
 | ------------------------------------------------- | ------------------------------------------------------------------- |
 | Default (no call)                                 | All events and logs (debug level and up on iOS, verbose on Android) |
 | `SpreedlyCore.setDatadogLogLevel(LogLevel.ERROR)` | Errors only                                                         |
+| `SpreedlyCore.setDatadogLogLevel(LogLevel.NONE)`  | None                                                                |
 
 Call it **before** `initSdk` and **again after `initSdk` resolves**:
 
 ```typescript
 import { SpreedlyCore, LogLevel } from '@spreedly/react-native-checkout';
 
-SpreedlyCore.setDatadogLogLevel(LogLevel.ERROR); // iOS: applies before the first event
+SpreedlyCore.setDatadogLogLevel(LogLevel.NONE); // iOS: applies before the first event
 await SpreedlyCore.initSdk(options);
-SpreedlyCore.setDatadogLogLevel(LogLevel.ERROR); // Android: applies once the SDK is initialized
+SpreedlyCore.setDatadogLogLevel(LogLevel.NONE); // Android: applies once the SDK is initialized
 ```
 
-- **iOS** applies the level immediately, so calling it before `initSdk` also covers the initialization events.
+- **iOS** applies the level immediately, so calling it before `initSdk` stops every event, including the initialization event.
 - **Android** applies the level only after the SDK is initialized. The events sent during the first `initSdk` (initialization and configuration) go out before the level can change. The level then stays in effect for later `initSdk` calls.
 - The level applies to the whole app. End users have no separate in-SDK opt-out; you control telemetry through this call.
 
@@ -625,17 +685,17 @@ Full theming: [Theme Guide](theme_guide.md). Capability map: [Hosted Fields and 
 
 ### `SpreedlyCore.createCreditCard(options): Promise<CreateCreditCardResult>`
 
-| Field                    | Required | Notes                                                                  |
-| ------------------------ | -------- | ---------------------------------------------------------------------- |
-| `formFieldTypes`         | Yes      | Array of field type strings matching mounted `SPLTextField` instances  |
-| `metadata`               | No       | `{ [key: string]: string }` — additional key-value pairs               |
-| `mandate`                | No       | Opaque mandate object — see [Mandates](#mandates)                      |
-| `additionalFields`       | No       | `{ [key: string]: string }` — e.g. `first_name`, `last_name`           |
-| `fields`                 | No       | `Array<{ type: string; required?: boolean }>` — field config overrides |
-| `allowBlankName`         | No       | Allow blank cardholder name                                            |
-| `allowExpiredDate`       | No       | Allow expired expiry dates                                             |
-| `allowBlankDate`         | No       | Allow blank expiry date                                                |
-| `eligibleForCardUpdater` | No       | Opt in for Account Updater at tokenization                             |
+| Field                    | Required | Notes                                                                                                                                                                                                                                               |
+| ------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `formFieldTypes`         | Yes      | Array of field type strings matching mounted `SPLTextField` instances                                                                                                                                                                               |
+| `metadata`               | No       | `{ [key: string]: string }` — additional key-value pairs, stored with the payment method and returned in API responses: never put card data (number, CVV, expiry), tokens, secrets or personal data (names, emails, phone numbers, addresses) in it |
+| `mandate`                | No       | Opaque mandate object — see [Mandates](#mandates)                                                                                                                                                                                                   |
+| `additionalFields`       | No       | `{ [key: string]: string }` — e.g. `first_name`, `last_name`                                                                                                                                                                                        |
+| `fields`                 | No       | `Array<{ type: string; required?: boolean }>` — field config overrides                                                                                                                                                                              |
+| `allowBlankName`         | No       | Allow blank cardholder name                                                                                                                                                                                                                         |
+| `allowExpiredDate`       | No       | Allow expired expiry dates                                                                                                                                                                                                                          |
+| `allowBlankDate`         | No       | Allow blank expiry date                                                                                                                                                                                                                             |
+| `eligibleForCardUpdater` | No       | Opt in for Account Updater at tokenization                                                                                                                                                                                                          |
 
 See [Hosted Fields Guide](hosted_fields_guide.md) for full usage.
 
@@ -698,18 +758,19 @@ Things worth knowing:
 
 ### `SpreedlyCore.paymentBottomSheet(options?): void`
 
-| Field              | Required | Notes                                                                      |
-| ------------------ | -------- | -------------------------------------------------------------------------- |
-| `allowBlankName`   | No       | Allow empty name field                                                     |
-| `allowExpiredDate` | No       | Allow expired dates                                                        |
-| `allowBlankDate`   | No       | Allow empty expiry                                                         |
-| `yearFormat`       | No       | `'2'` or `'4'` — year display                                              |
-| `nameDisplayMode`  | No       | `'singleField'` or `'separateFields'`                                      |
-| `cardNumberFormat` | No       | `'PRETTY'`, `'PLAIN'`, or `'MASKED'`                                       |
-| `enableAutofill`   | No       | OS autofill on sheet fields (default `true`)                               |
-| `otherFields`      | No       | `FieldDescriptor[]` — additional form fields (`type`, optional `required`) |
-| `theme`            | No       | `BaseThemeConfig` — light mode colors                                      |
-| `darkTheme`        | No       | `BaseThemeConfig` — dark mode colors                                       |
+| Field              | Required | Notes                                                                                                                                                                                                                                                             |
+| ------------------ | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `allowBlankName`   | No       | Allow empty name field                                                                                                                                                                                                                                            |
+| `allowExpiredDate` | No       | Allow expired dates                                                                                                                                                                                                                                               |
+| `allowBlankDate`   | No       | Allow empty expiry                                                                                                                                                                                                                                                |
+| `yearFormat`       | No       | `'2'` or `'4'` — year display                                                                                                                                                                                                                                     |
+| `nameDisplayMode`  | No       | `'singleField'` or `'separateFields'`                                                                                                                                                                                                                             |
+| `cardNumberFormat` | No       | `'PRETTY'`, `'PLAIN'`, or `'MASKED'`                                                                                                                                                                                                                              |
+| `enableAutofill`   | No       | OS autofill on sheet fields (default `true`)                                                                                                                                                                                                                      |
+| `otherFields`      | No       | `FieldDescriptor[]` — additional form fields (`type`, optional `required`)                                                                                                                                                                                        |
+| `metadata`         | No       | `{ [key: string]: string }` — added to the tokenized card's `payment_method.metadata`, which is stored and returned in API responses: never put card data (number, CVV, expiry), tokens, secrets or personal data (names, emails, phone numbers, addresses) in it |
+| `theme`            | No       | `BaseThemeConfig` — light mode colors                                                                                                                                                                                                                             |
+| `darkTheme`        | No       | `BaseThemeConfig` — dark mode colors                                                                                                                                                                                                                              |
 
 See [Express Checkout Guide](express_checkout_guide.md#configuration-options) for full options and theming.
 
@@ -1018,6 +1079,7 @@ enum LogLevel {
   INFO = 'INFO',
   WARN = 'WARN',
   ERROR = 'ERROR',
+  NONE = 'NONE', // no output; see Telemetry and logging
 }
 enum YearFormat {
   TwoDigit = '2',
@@ -1065,6 +1127,7 @@ Complete list of merchant-facing features in the React Native Checkout SDK. Use 
 | **CVV recaching**                             | `recachePaymentMethod()`                                                                                                   | [CVV Recaching](cvv_recaching_guide.md)                                                              |
 | **Stripe APM** (iDEAL, Bancontact, etc.)      | `StripeAPM.presentCheckout()` from `@spreedly/react-native-checkout-stripe-apm`                                            | [Stripe APM](stripe_apm_guide.md)                                                                    |
 | **Braintree APM** (PayPal, Venmo)             | `BraintreeAPM.presentCheckout()` from `@spreedly/react-native-checkout-braintree-apm`                                      | [Braintree Payments](braintree_payment_guide.md)                                                     |
+| **Google Pay** (Android only, not on iOS)     | `<GooglePayButton>` + `GooglePay` from `@spreedly/react-native-checkout-google-pay`                                        | [Google Pay](google_pay_guide.md)                                                                    |
 | **Offsite payments** (PIX, Boleto, etc.)      | `OffsitePayment` object                                                                                                    | [Offsite Payments](offsite_payments_guide.md)                                                        |
 | **Screen capture protection**                 | `ScreenSecurity.activateProtection()` / `.deactivateProtection()`                                                          | [Security](security.md)                                                                              |
 | **Screenshot / recording detection**          | `ScreenSecurity.addScreenshotListener()`, `addScreenRecordingListener()`                                                   | [Security](security.md)                                                                              |
@@ -1149,14 +1212,14 @@ npm whoami --registry=https://npm.pkg.github.com
 cat .npmrc | grep spreedly
 cat .yarnrc.yml | grep spreedly
 
-# Check environment variables
+# Check environment variables (prints only the first characters of the token)
 echo $GITHUB_USERNAME
-echo $GITHUB_TOKEN
+echo ${GITHUB_TOKEN:0:4}
 ```
 
 - Confirm PAT has **`read:packages`**
 - Verify `@spreedly:registry` and `GITHUB_TOKEN` in `.npmrc` / `.yarnrc.yml`
-- Ensure `.env` file exists at project root and is not inside `node_modules` or `ios/`
+- Ensure `GITHUB_USERNAME` / `GITHUB_TOKEN` are set in the terminal you install and build from. See [Build credentials](#build-credentials).
 
 ### Pod setup script not found
 
@@ -1178,24 +1241,14 @@ require Pod::Executable.execute_command('node', ['-p',
   )', __dir__]).strip
 ```
 
-### `.env` file not found (iOS setup script)
+### GitHub credentials not set (iOS setup script)
 
-**Problem:** `Error: .env file not found` when running setup script.
+**Problem:** `Error: GITHUB_USERNAME and GITHUB_TOKEN are not set` when running `setup_local_dev_ios.sh`.
 
-The script searches for `.env` in this order:
-
-1. Project root (`./.env`) — recommended
-2. Example directory (`./example/.env`)
-3. SDK directories (fallback)
+The script reads them from the shell environment first, then from a project-root `.env`. Set them in your shell (see [Build credentials](#build-credentials)) and run it again from the same terminal:
 
 ```bash
-# Ensure .env is at project root
-ls -la .env
-
-# If missing, create it
-echo "GITHUB_USERNAME=your_github_username" > .env
-echo "GITHUB_TOKEN=your_github_pat_with_read_packages" >> .env
-echo ".env" >> .gitignore
+echo ${GITHUB_TOKEN:0:4}   # prints the first characters only; empty means not set
 ```
 
 ### SDK init fails
@@ -1283,9 +1336,9 @@ rm -rf ios/build
 
 If Xcode reports non-modular include errors, "file not found" errors on a clean build, or a Swift compiler crash while building Stripe pods, add `spreedly_post_install(installer)` inside `post_install` after `react_native_post_install` in your Podfile — it covers all three.
 
-### `this SDK is not supported by the compiler` (Swift 6.3.x mismatch)
+### `this SDK is not supported by the compiler` (Swift version mismatch)
 
-Prebuilt Spreedly XCFrameworks (tag from `spreedly_native_sdk_versions.json`, currently **1.6.0**) were built with a specific Swift patch (for example **6.3.2**). A newer Xcode (**6.3.3**) rejects the binary `.swiftmodule` and can cascade into errors like `no type named 'ClickToPayBillingFields' in module 'SpreedlyCore'`.
+Prebuilt Spreedly XCFrameworks (tag from `spreedly_native_sdk_versions.json`, currently **1.8.0**) are built with Xcode 27.1 (Swift 6.4). Xcode 26.x and older cannot build against them (`failed to build module`): use Xcode 27 or newer. A newer Xcode 27.x patch release can reject the binary `.swiftmodule` and cascade into errors like `no type named 'ClickToPayBillingFields' in module 'SpreedlyCore'`; the steps below fix that.
 
 1. Ensure `spreedly_post_install(installer)` runs in your Podfile (it strips binary module artifacts and keeps `.swiftinterface`).
 2. Re-pack / reinstall core so you pick up the updated `spreedly_pods_setup.rb`, then:
