@@ -1,5 +1,6 @@
 import { logError, logInfo } from '@spreedly/react-native-checkout';
-import Config from 'react-native-config';
+import { backendFetch } from './sampleBackend/backendFetch';
+import { backendUrl } from './sampleBackend/config';
 
 export interface CompleteTransactionResponse {
   transaction?: {
@@ -39,10 +40,12 @@ export interface CompleteTransactionResponse {
 export async function completeTransaction(
   transactionToken: string
 ): Promise<CompleteTransactionResponse> {
-  const url = `${Config.API_BASE_URL}/api/v1/transactions/${transactionToken}/complete`;
+  const url = backendUrl(
+    `/api/v1/transactions/${encodeURIComponent(transactionToken)}/complete`
+  );
 
   try {
-    const response = await fetch(url, {
+    const response = await backendFetch(url, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

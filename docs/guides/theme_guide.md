@@ -9,6 +9,7 @@ interface BaseThemeConfig {
   primaryColor: string; // Buttons, accents (e.g., '#6366F1')
   secondaryColor: string; // Secondary elements
   formBorderColor: string; // Form borders
+  formBorderFocusedColor?: string; // Border of the focused field (defaults to primaryColor)
   formBackgroundColor: string; // Form background
   fieldBackgroundColor: string; // Field backgrounds
   fieldLabelColor: string; // Labels and placeholders
@@ -21,11 +22,26 @@ interface BaseThemeConfig {
 }
 ```
 
+## Focused border colour
+
+By default a field that has focus draws its border in `primaryColor`. Set `formBorderFocusedColor` to use a different colour for the focused state, for example to keep the CVV border in your form border colour on the recache sheet:
+
+```typescript
+const theme = {
+  primaryColor: '#6366F1',
+  formBorderColor: '#D1D5DB', // unfocused border
+  formBorderFocusedColor: '#D1D5DB', // focused border (default: primaryColor)
+  // ...other required fields
+};
+```
+
+Omitting the key keeps the previous behaviour. It is applied on iOS only for now; on Android the focused border always uses `primaryColor`.
+
 ## Optional keys and where React Native reads them today
 
-Those four optional **`BaseThemeConfig` fields** (**`placeholderColor`**, **`textColor`**, **`disabledTextColor`**, **`iconColor`**) are passed through on the **`@spreedly/react-native-checkout`** theme object. **`SPLTextField`** and **`SpreedlyCore.paymentBottomSheet`** apply them on Android (Compose field styling) and iOS for labels, placeholders, typography, trailing icons, and disabled states—including the programmatic bottom sheet on Android.
+Those four optional **`BaseThemeConfig` fields** (**`placeholderColor`**, **`textColor`**, **`disabledTextColor`**, **`iconColor`**) are passed through on the **`@spreedly/react-native-checkout`** theme object. On Android, **`SPLTextField`** and **`SpreedlyCore.paymentBottomSheet`** apply all four (Compose field styling for text, placeholders, disabled states and trailing icons). On iOS, the first three are applied and **`iconColor`** is not (see below).
 
-Apple platforms **`setGlobalTheme`**, component-level **`theme` / `darkTheme`**, **`SpreedlyThemeUtils`** today build palette objects using the seven **required** fields only. Supplying optional colors in JSON does not error, but **`iOS`** does not remap those extras into **`SpreedlyUI`** helpers yet unless that native stack adds matching keys later. Omit the quad if you rely entirely on **`fieldLabelColor`** on Apple—or accept that Android gets finer typography control while **`iOS`** follows standard palette mapping.
+On iOS, **`setGlobalTheme`**, component-level **`theme` / `darkTheme`** and the recache, ACH and bottom sheets all build their palette through **`SpreedlyThemeUtils`**. It maps **`textColor`** → text, **`placeholderColor`** → placeholder (defaults to **`fieldLabelColor`**) and **`disabledTextColor`** → disabled. **`iconColor`** is accepted without error but is not applied on iOS yet; icons follow the SDK palette.
 
 Whenever you widen those colors as part of a **single design token file**, declare them in TypeScript for consistent typing across platforms and deliberately test hosted fields on Android with optional keys populated.
 

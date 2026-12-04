@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  Platform,
   SafeAreaView,
   ScrollView,
   StatusBar,
@@ -81,6 +82,10 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
 
   const navigateToClickToPay = () => {
     navigation.navigate('ClickToPayPayment');
+  };
+
+  const navigateToGooglePay = () => {
+    navigation.navigate('GooglePayPayment');
   };
 
   return (
@@ -272,6 +277,20 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
                   for otp)
                 </Text>
               </TouchableOpacity>
+              {Platform.OS === 'android' && (
+                <TouchableOpacity
+                  style={styles.card}
+                  onPress={navigateToGooglePay}
+                  testID="card-google-pay"
+                >
+                  <Text style={styles.cardTitle}>Google Pay</Text>
+                  <Text style={styles.cardDescription}>
+                    Google Pay config playground: environment, amount and
+                    button, tokenized in the Google Pay sheet (physical device
+                    with Google Pay)
+                  </Text>
+                </TouchableOpacity>
+              )}
             </View>
           </View>
         </View>

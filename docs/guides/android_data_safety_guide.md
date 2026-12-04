@@ -75,21 +75,23 @@ The SDK collects only the fields your integration uses: card details come from t
 
 The SDK sends operational telemetry to **Datadog**, which processes it on behalf of Spreedly (US1 region), for error monitoring. It is **on by default**: the SDK starts Datadog during `initSdk` (at `VERBOSE` level) with tracking consent granted. The SDK sends operational log messages and structured events (for example event type, module, payment method type, sanitized API URL, HTTP method and status code, durations, success flags, error codes and messages, and hosted-field names and types), along with these attributes:
 
-| Attribute       | Source                                                        | Example                                          |
-| --------------- | ------------------------------------------------------------- | ------------------------------------------------ |
-| Platform        | Fixed value                                                   | `"Android"`                                      |
-| OS version      | Android OS version                                            | `"14"`                                           |
-| SDK platform    | Fixed value for this SDK                                      | `"checkout-react-native"`                        |
-| SDK version     | Native SDK version                                            | `"x.y.z"`                                        |
-| Event type      | Event name set by the SDK                                     | `"payment_method_created"`                       |
-| Tag             | Log tag set by the SDK                                        | `"PaymentFailure"`                               |
-| Session ID      | Random UUID per SDK initialization                            | `"a1b2c3d4-..."` (ephemeral, not tied to a user) |
-| Region          | Mapped from the mobile network's country code (coarse)        | `"america"`                                      |
-| Carrier         | Mobile network operator name                                  | `"Verizon"`                                      |
-| Environment key | Your environment key from `initSdk` (first 4 characters only) | `"AbCd****"`                                     |
-| Error code      | Payment failure code                                          | `"CLIENT_ERROR"`                                 |
-| Error message   | Payment failure message                                       | `"Failed to create payment method"`              |
-| Network info    | Datadog SDK (connectivity type)                               | Wi-Fi / cellular                                 |
+| Attribute            | Source                                                                           | Example                                          |
+| -------------------- | -------------------------------------------------------------------------------- | ------------------------------------------------ |
+| Platform             | Fixed value                                                                      | `"Android"`                                      |
+| OS version           | Android OS version                                                               | `"14"`                                           |
+| SDK platform         | Fixed value for this SDK                                                         | `"checkout-react-native"`                        |
+| SDK version          | Native SDK version                                                               | `"x.y.z"`                                        |
+| React Native version | Your app's React Native version, passed by `initSdk` (`rn_version`)              | `"0.79.2"`                                       |
+| RN SDK version       | Version of `@spreedly/react-native-checkout` (`rn_sdk_version`)                  | `"x.y.z"`                                        |
+| Event type           | Event name set by the SDK                                                        | `"payment_method_created"`                       |
+| Tag                  | Log tag set by the SDK                                                           | `"PaymentFailure"`                               |
+| Session ID           | Random UUID per SDK initialization                                               | `"a1b2c3d4-..."` (ephemeral, not tied to a user) |
+| Region               | Mapped from the mobile network's country code (coarse)                           | `"america"`                                      |
+| Carrier              | Mobile network operator name                                                     | `"Verizon"`                                      |
+| Environment key      | Your complete environment key from `initSdk` (a public identifier, not a secret) | `"your_environment_key"`                         |
+| Error code           | Payment failure code                                                             | `"CLIENT_ERROR"`                                 |
+| Error message        | Payment failure message                                                          | `"Failed to create payment method"`              |
+| Network info         | Datadog SDK (connectivity type)                                                  | Wi-Fi / cellular                                 |
 
 The `region` attribute is a coarse geographic label (for example "america" or "europe") derived from the mobile network's country code, not from GPS or fine-grained location. The `session_id` is a temporary UUID generated on each SDK initialization; it is not persisted and is not tied to any user identity. None of the attributes the SDK sets are used for user identification.
 
@@ -97,9 +99,23 @@ The Datadog Android SDK may also attach its own standard log fields when it uplo
 
 Log messages and event attributes are sanitized before transmission: card-number-like digit runs, labeled CVV values, tokens, secrets, signatures and email addresses are replaced with `[REDACTED]`. This is pattern-based, so it reduces but does not guarantee the absence of such values; never pass card data, tokens or shopper personal data to the SDK's log helpers. The SDK is designed to exclude card data (number, CVV, expiry) from telemetry.
 
-**Reducing telemetry:** call `SpreedlyCore.setDatadogLogLevel(LogLevel.ERROR)` for errors only, after `initSdk` resolves (see [Telemetry and logging](integration_guide.md#telemetry-and-logging)). Telemetry starts during `initSdk`, so events emitted before you call it are still sent, and batches the Datadog SDK has already queued may still upload. The level then stays in effect for later `initSdk` calls.
+**Reducing or stopping telemetry:** call `SpreedlyCore.setDatadogLogLevel(LogLevel.ERROR)` for errors only, or `LogLevel.NONE` for no further telemetry, after `initSdk` resolves (see [Telemetry and logging](integration_guide.md#telemetry-and-logging)). Telemetry starts during `initSdk`, so events emitted before you call it are still sent, and batches the Datadog SDK has already queued may still upload. The level then stays in effect for later `initSdk` calls.
 
 Telemetry is controlled by you, the merchant, through `setDatadogLogLevel`; end users have no in-SDK opt-out, which matters for your Google Play data safety answers. When you complete the Data safety section, treat this as operational diagnostics data and confirm the classification with your own compliance team.
+
+#### Google Pay (optional package)
+
+Applies only if you install `@spreedly/react-native-checkout-google-pay` (Android only). Google's payment sheet collects the card, and the SDK forwards Google's **encrypted** payment payload to Spreedly over TLS without decrypting it on the device. Depending on your `GooglePayCheckoutConfig`, these additional data types are collected and shared with Spreedly:
+
+| Config option     | Data type (Play Console)               | Collected / shared                                         |
+| ----------------- | -------------------------------------- | ---------------------------------------------------------- |
+| always            | Financial info → Payment info          | Encrypted Google Pay payload, sent to Spreedly             |
+| `billingAddress`  | Personal info → Name, Address          | Sent to Spreedly and stored on the payment method          |
+| `shippingAddress` | Personal info → Name, Address          | Sent to Spreedly (`shipping_*` fields) and returned to app |
+| `emailRequired`   | Personal info → Email address          | Sent to Spreedly and stored on the payment method          |
+| `metadata`        | Whatever you put in it (never secrets) | Sent to Spreedly and stored on the payment method          |
+
+Declare only the types your config requests. See [Google Pay guide → Data handling](google_pay_guide.md#data-handling).
 
 ---
 
@@ -359,7 +375,7 @@ User Deletion: Depends on your app (see Section 4)
 - Payment data is shared with Spreedly for tokenization
 - Spreedly is a PCI DSS Level 1 certified payment processor
 - Data is shared exclusively for payment processing purposes
-- No other third parties receive payment data
+- With core alone, no other third parties receive payment data. Optional packages (Google Pay, Stripe, Braintree, Click to Pay) and 3DS challenges add a provider SDK that receives data too; see [Privacy Policy → Optional packages](unified_privacy.md#optional-packages)
 
 ### Scenario 4: "Is payment data encrypted?"
 

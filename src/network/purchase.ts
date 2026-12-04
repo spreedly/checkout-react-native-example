@@ -1,7 +1,6 @@
 import { logError, logInfo } from '@spreedly/react-native-checkout';
-import Config from 'react-native-config';
-
-const PURCHASE_API_URL = Config.API_BASE_URL + '/api/v1/purchase';
+import { backendFetch } from './sampleBackend/backendFetch';
+import { backendUrl } from './sampleBackend/config';
 
 export interface PurchaseParams {
   paymentMethodToken: string;
@@ -59,7 +58,7 @@ export async function processPurchase(
   });
 
   try {
-    const response = await fetch(PURCHASE_API_URL, {
+    const response = await backendFetch(backendUrl('/api/v1/purchase'), {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',

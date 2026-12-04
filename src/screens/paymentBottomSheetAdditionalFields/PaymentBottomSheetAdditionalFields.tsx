@@ -25,6 +25,7 @@ import { createStyles } from './Styles';
 import CustomButton from '../../components/customButton/CustomButton';
 import CustomSwitch from '../../components/customSwitch/CustomSwitch';
 import { retainCVV } from '../../network/retainCvv';
+import { bottomSheetOwnerMetadataOption } from '../../network/sampleBackend/sampleAppOwner';
 import ErrorView from '../../components/errorView/ErrorView';
 import AdditionalFieldCatalogueCards from '../../components/additionalFieldCatalogue/AdditionalFieldCatalogueCards';
 import { DemoCustomRulePickerRow } from '../../components/additionalFieldCatalogue/DemoCustomRulePicker';
@@ -170,6 +171,8 @@ const PaymentBottomSheetAdditionalFields: React.FC = () => {
         yearFormat,
         nameDisplayMode: NameDisplayMode.SeparateFields,
         enableAutofill,
+        // Retain-ownership tag for the hosted sample backend.
+        ...bottomSheetOwnerMetadataOption(),
       });
     } catch {
       setErrorMessage('Failed to start payment bottom sheet');

@@ -205,6 +205,10 @@ export const createStyles = (isDark: boolean) => {
       color: isDark ? '#D1D5DB' : '#4B5563',
       fontFamily: 'Poppins',
     },
+    walletToggleText: {
+      flex: 1,
+      marginRight: 12,
+    },
     configHint: {
       fontSize: scaledFont(11),
       lineHeight: Math.round(scaledFont(11) * 1.35),

@@ -22,6 +22,7 @@ import BraintreePaymentScreen from '../screens/braintreePaymentScreen/BraintreeP
 import AchBankAccountScreen from '../screens/achBankAccountScreen/AchBankAccountScreen';
 import AchBankAccountCustomFormScreen from '../screens/achBankAccountCustomFormScreen/AchBankAccountCustomFormScreen';
 import ClickToPayScreen from '../screens/clickToPayScreen/ClickToPayScreen';
+import GooglePayScreen from '../screens/googlePayScreen/GooglePayScreen';
 
 // Define navigation param types
 export type RootStackParamList = {
@@ -41,6 +42,7 @@ export type RootStackParamList = {
   StripePayment: undefined;
   BraintreePayment: undefined;
   ClickToPayPayment: undefined;
+  GooglePayPayment: undefined;
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -190,6 +192,13 @@ const AppNavigator: React.FC = () => {
           component={ClickToPayScreen}
           options={{
             title: 'Click to Pay',
+          }}
+        />
+        <Stack.Screen
+          name="GooglePayPayment"
+          component={GooglePayScreen}
+          options={{
+            title: 'Google Pay',
           }}
         />
       </Stack.Navigator>

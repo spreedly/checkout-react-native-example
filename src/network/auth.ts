@@ -1,6 +1,8 @@
-import Config from 'react-native-config';
 import { logError, logInfo } from '@spreedly/react-native-checkout';
 import { httpErrorFromResponse } from '../utils/httpError';
+import { backendFetch } from './sampleBackend/backendFetch';
+import Config from 'react-native-config';
+import { backendUrl } from './sampleBackend/config';
 
 export type AuthParams = {
   nonce: string;
@@ -19,7 +21,7 @@ const fetchWithTimeout = async (
   const timeoutId = setTimeout(() => controller.abort(), timeout);
 
   try {
-    const response = await fetch(url, {
+    const response = await backendFetch(url, {
       ...options,
       signal: controller.signal,
     });
@@ -41,7 +43,7 @@ export async function fetchAuthParams(): Promise<AuthParams> {
   try {
     // Use a 15 second timeout to prevent Detox synchronization issues
     const response = await fetchWithTimeout(
-      `${Config.API_BASE_URL}/api/v1/auth/params`,
+      backendUrl('/api/v1/auth/params'),
       {
         method: 'GET',
         headers: {
@@ -78,6 +80,8 @@ export async function fetchAuthParams(): Promise<AuthParams> {
         "Couldn't connect to the checkout server. It returned an unexpected response. Please try again."
       );
     }
+
+    warnOnEnvironmentKeyMismatch(data?.environmentKey);
 
     const nonce = String(data?.nonce ?? '');
     const signature = String(data?.signature ?? '');
@@ -118,5 +122,23 @@ export async function fetchAuthParams(): Promise<AuthParams> {
       );
     }
     throw error;
+  }
+}
+
+/** A key mismatch causes a hard-to-trace signature error, so log a hint (never the keys). */
+function warnOnEnvironmentKeyMismatch(backendEnvironmentKey: unknown): void {
+  const configured = (Config.SPREEDLY_ENVIRONMENT_KEY ?? '').trim();
+  if (
+    typeof backendEnvironmentKey === 'string' &&
+    backendEnvironmentKey.length > 0 &&
+    configured.length > 0 &&
+    backendEnvironmentKey !== configured
+  ) {
+    logError(
+      new Error(
+        'SPREEDLY_ENVIRONMENT_KEY does not match the environment key the backend at API_BASE_URL signs for. Use the key that belongs to that backend (staging and production differ).'
+      ),
+      { context: 'fetchAuthParams' }
+    );
   }
 }

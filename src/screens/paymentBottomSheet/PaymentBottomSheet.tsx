@@ -7,7 +7,9 @@ import {
   ScrollView,
   useColorScheme,
   ActivityIndicator,
+  Platform,
 } from 'react-native';
+import { googlePayWalletButton } from '@spreedly/react-native-checkout-google-pay';
 import CustomSwitch from '../../components/customSwitch/CustomSwitch';
 import {
   SpreedlyCore,
@@ -36,7 +38,18 @@ import {
   BlueDarkThemeConfig,
 } from '../../config/SpreedlyConfig';
 import { retainCVV } from '../../network/retainCvv';
+import { bottomSheetOwnerMetadataOption } from '../../network/sampleBackend/sampleAppOwner';
 import ErrorView from '../../components/errorView/ErrorView';
+import {
+  sampleGooglePayForm,
+  toGooglePayConfig,
+} from '../../utils/googlePayForm';
+
+// The sample is the merchant here, so the sheet's Google Pay button uses the
+// Google Pay screen's sample values (TEST environment, 10.00 USD).
+const SAMPLE_GOOGLE_PAY_CONFIG = toGooglePayConfig(
+  sampleGooglePayForm('ONE_TIME')
+);
 
 enum ThemeConfigType {
   DEFAULT = 'DEFAULT',
@@ -83,6 +96,11 @@ const PaymentBottomSheet: React.FC<PaymentBottomSheetProps> = ({}) => {
   const [globalDisplayState, setGlobalDisplayState] =
     useState<HostedCardDisplayStatePayload | null>(null);
   const [sheetEnableAutofill, setSheetEnableAutofill] = useState(true);
+  // Whether the sheet shows Google Pay in its wallet row (Android only).
+  const [googlePayEnabled, setGooglePayEnabled] = useState(true);
+  const [paymentMethodType, setPaymentMethodType] = useState<string | null>(
+    null
+  );
 
   const refreshGlobalDisplayState = useCallback(
     async (syncFormatControls = true) => {
@@ -126,6 +144,7 @@ const PaymentBottomSheet: React.FC<PaymentBottomSheetProps> = ({}) => {
   const performExpressReset = async () => {
     SpreedlyCore.resetPaymentState();
     setPaymentToken(null);
+    setPaymentMethodType(null);
     setPaymentStatus('idle');
     setErrorMessage(null);
     await refreshGlobalDisplayState();
@@ -154,6 +173,11 @@ const PaymentBottomSheet: React.FC<PaymentBottomSheetProps> = ({}) => {
             break;
           case 'success':
             setPaymentToken(mapped.token);
+            setPaymentMethodType(
+              result.status === 'completed'
+                ? (result.paymentMethodType ?? null)
+                : null
+            );
             setErrorMessage(null); // Clear any previous error messages
             if (mapped.shouldRetain) {
               try {
@@ -236,6 +260,7 @@ const PaymentBottomSheet: React.FC<PaymentBottomSheetProps> = ({}) => {
     if (isLoading) return;
 
     setPaymentToken(null);
+    setPaymentMethodType(null);
     setPaymentStatus('idle');
     setErrorMessage(null);
 
@@ -248,7 +273,14 @@ const PaymentBottomSheet: React.FC<PaymentBottomSheetProps> = ({}) => {
         nameDisplayMode,
         cardNumberFormat,
         enableAutofill: sheetEnableAutofill,
+        // Retain-ownership tag for the hosted sample backend.
+        ...bottomSheetOwnerMetadataOption(),
       };
+      if (Platform.OS === 'android' && googlePayEnabled) {
+        options.walletButtons = [
+          googlePayWalletButton(SAMPLE_GOOGLE_PAY_CONFIG),
+        ];
+      }
 
       // Add both theme and darkTheme if custom theme is enabled
       if (useCustomTheme) {
@@ -532,6 +564,34 @@ const PaymentBottomSheet: React.FC<PaymentBottomSheetProps> = ({}) => {
           )}
         </View>
 
+        {Platform.OS === 'android' && (
+          <View
+            style={styles.themeConfigContainer}
+            testID="wallet-buttons-section"
+          >
+            <Text style={styles.configTitle} testID="wallet-buttons-title">
+              Wallet buttons
+            </Text>
+            <Text style={styles.configHint}>
+              Choose which wallet buttons the payment sheet shows above the card
+              form
+            </Text>
+            <View style={styles.toggleRow}>
+              <View style={styles.walletToggleText}>
+                <Text style={styles.toggleLabel}>Google Pay button</Text>
+                <Text style={styles.configHint}>
+                  Show Google Pay above the card form in the payment sheet
+                </Text>
+              </View>
+              <CustomSwitch
+                value={googlePayEnabled}
+                onValueChange={setGooglePayEnabled}
+                testID="pbs-google-pay-switch"
+              />
+            </View>
+          </View>
+        )}
+
         <View style={styles.cardContainer}>
           <CustomButton
             title="Reset payment state"
@@ -554,7 +614,11 @@ const PaymentBottomSheet: React.FC<PaymentBottomSheetProps> = ({}) => {
 
         {paymentToken && (
           <View style={styles.resultContainer} testID="result-container">
-            <Text style={styles.resultTitle}>Payment Token:</Text>
+            <Text style={styles.resultTitle}>
+              {paymentMethodType === 'google_pay'
+                ? 'Payment Token (Google Pay):'
+                : 'Payment Token:'}
+            </Text>
             <Text style={styles.tokenText}>{paymentToken}</Text>
           </View>
         )}

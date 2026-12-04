@@ -19,6 +19,7 @@ import {
   mapPaymentResult,
   PresentationMode,
   type PaymentResultRN,
+  type RecacheConfig,
   type RecacheResult,
 } from '@spreedly/react-native-checkout';
 import { useSpreedlyInit } from '../../hooks/useSpreedlyInit';
@@ -225,7 +226,7 @@ const Recaching: React.FC<RecachingProps> = ({}) => {
     }
 
     try {
-      let config: any = {
+      const config: RecacheConfig = {
         presentationMode: presentationMode,
         cardInfo: {
           lastFourDigits: selectedCard.lastFourDigits,

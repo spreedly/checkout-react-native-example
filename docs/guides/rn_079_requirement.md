@@ -79,9 +79,8 @@ subprojects { subproject ->
 
 | Requirement | Version   |
 | ----------- | --------- |
-| iOS         | **15.1+** |
-| Xcode       | **15+**   |
-| Swift       | **5.9+**  |
+| iOS         | **16.0+** |
+| Xcode       | **27+**   |
 
 ## Version compatibility
 

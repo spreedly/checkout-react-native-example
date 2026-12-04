@@ -24,9 +24,10 @@ The React Native Checkout SDK replaces WebView-based payment flows with:
 - Alternative payment methods (Stripe APM, Braintree APM)
 - Offsite payments (PayPal, Pix, Boleto, EBANX, and more)
 - Mastercard Click to Pay (`@spreedly/react-native-checkout-click-to-pay`)
+- Google Pay, Android only (`@spreedly/react-native-checkout-google-pay`)
 - CVV recaching for saved cards
 - Screen capture protection (`ScreenSecurity`)
-- Built-in telemetry (Datadog; on by default, sensitive values sanitized, can be reduced — see [Telemetry and logging](../integration_guide.md#telemetry-and-logging))
+- Built-in telemetry (Datadog; on by default, sensitive values sanitized, can be turned off — see [Telemetry and logging](../integration_guide.md#telemetry-and-logging))
 
 ---
 
@@ -37,7 +38,7 @@ The React Native Checkout SDK replaces WebView-based payment flows with:
 | React Native   | **0.79.0+**      |
 | React          | 18.2+            |
 | Android minSdk | **26**           |
-| iOS            | 15.1+, Xcode 15+ |
+| iOS            | 16.0+, Xcode 27+ |
 
 **Packages:**
 
@@ -47,6 +48,7 @@ The React Native Checkout SDK replaces WebView-based payment flows with:
 | `@spreedly/react-native-checkout-stripe-apm`    | Stripe PaymentSheet (iDEAL, Bancontact, EPS, P24, SEPA, etc.)                 |
 | `@spreedly/react-native-checkout-braintree-apm` | Braintree PayPal / Venmo                                                      |
 | `@spreedly/react-native-checkout-click-to-pay`  | Mastercard Click to Pay (native sheet, button, optional saved-cards detector) |
+| `@spreedly/react-native-checkout-google-pay`    | Google Pay with Google's branded button (Android only, not available on iOS)  |
 
 Install and native setup: [Integration Guide](../integration_guide.md). Android toolchain pins: [RN 0.79+ requirements](../rn_079_requirement.md).
 
