@@ -1,15 +1,16 @@
 PODS:
   - boost (1.84.0)
-  - Braintree (7.9.0):
-    - Braintree/Card (= 7.9.0)
-    - Braintree/Core (= 7.9.0)
-    - Braintree/PayPal (= 7.9.0)
-  - Braintree/Card (7.9.0):
+  - Braintree (7.13.1):
+    - Braintree/Card (= 7.13.1)
+    - Braintree/Core (= 7.13.1)
+    - Braintree/PayPal (= 7.13.1)
+  - Braintree/Card (7.13.1):
     - Braintree/Core
-  - Braintree/Core (7.9.0)
-  - Braintree/DataCollector (7.9.0):
+  - Braintree/Core (7.13.1)
+  - Braintree/DataCollector (7.13.1):
     - Braintree/Core
-  - Braintree/PayPal (7.9.0):
+    - PayPalRisk (= 5.6.0)
+  - Braintree/PayPal (7.13.1):
     - Braintree/Core
     - Braintree/DataCollector
   - DoubleConversion (1.1.6)
@@ -21,6 +22,7 @@ PODS:
   - hermes-engine (0.79.2):
     - hermes-engine/Pre-built (= 0.79.2)
   - hermes-engine/Pre-built (0.79.2)
+  - PayPalRisk (5.6.0)
   - RCT-Folly (2024.11.18.00):
     - boost
     - DoubleConversion
@@ -1844,9 +1846,9 @@ PODS:
     - ReactCommon/turbomodule/core
     - Yoga
   - SocketRocket (0.7.1)
-  - SpreedlyBraintree (1.7.0):
+  - SpreedlyBraintree (1.8.0):
     - SpreedlyCore
-  - SpreedlyBraintreeAPM (1.4.0):
+  - SpreedlyBraintreeAPM (1.5.0):
     - Braintree (~> 7.0)
     - DoubleConversion
     - glog
@@ -1874,7 +1876,7 @@ PODS:
     - SpreedlyCore
     - SpreedlySecurity
     - Yoga
-  - SpreedlyCheckout (1.4.0):
+  - SpreedlyCheckout (1.5.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1901,7 +1903,7 @@ PODS:
     - SpreedlySecurity
     - SpreedlyUI
     - Yoga
-  - SpreedlyCheckoutClickToPay (1.4.0):
+  - SpreedlyCheckoutClickToPay (1.5.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1928,7 +1930,7 @@ PODS:
     - SpreedlyCore
     - SpreedlySecurity
     - Yoga
-  - SpreedlyCheckoutStripeAPM (1.4.0):
+  - SpreedlyCheckoutStripeAPM (1.5.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1956,7 +1958,7 @@ PODS:
     - SpreedlyStripeAPM
     - StripePaymentSheet (~> 25.0)
     - Yoga
-  - SpreedlyCheckoutStripeRadar (1.4.0):
+  - SpreedlyCheckoutStripeRadar (1.5.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1983,17 +1985,17 @@ PODS:
     - SpreedlySecurity
     - SpreedlyStripeRadar
     - Yoga
-  - SpreedlyClickToPay (1.7.0):
+  - SpreedlyClickToPay (1.8.0):
     - SpreedlyCore
     - SpreedlySecurity
     - SpreedlyUI
-  - SpreedlyCore (1.7.0)
-  - SpreedlySecurity (1.7.0)
-  - SpreedlyStripeAPM (1.7.0):
+  - SpreedlyCore (1.8.0)
+  - SpreedlySecurity (1.8.0)
+  - SpreedlyStripeAPM (1.8.0):
     - SpreedlyCore
-  - SpreedlyStripeRadar (1.7.0):
+  - SpreedlyStripeRadar (1.8.0):
     - SpreedlyCore
-  - SpreedlyUI (1.7.0):
+  - SpreedlyUI (1.8.0):
     - SpreedlyCore
     - SpreedlySecurity
   - StripeApplePay (25.17.0):
@@ -2095,24 +2097,25 @@ DEPENDENCIES:
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
   - RNScreens (from `../node_modules/react-native-screens`)
-  - "SpreedlyBraintree (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.7.0`)"
+  - "SpreedlyBraintree (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.8.0`)"
   - "SpreedlyBraintreeAPM (from `../node_modules/@spreedly/react-native-checkout-braintree-apm`)"
   - "SpreedlyCheckout (from `../node_modules/@spreedly/react-native-checkout`)"
   - "SpreedlyCheckoutClickToPay (from `../node_modules/@spreedly/react-native-checkout-click-to-pay`)"
   - "SpreedlyCheckoutStripeAPM (from `../node_modules/@spreedly/react-native-checkout-stripe-apm`)"
   - "SpreedlyCheckoutStripeRadar (from `../node_modules/@spreedly/react-native-checkout-stripe-radar`)"
-  - "SpreedlyClickToPay (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.7.0`)"
-  - "SpreedlyCore (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.7.0`)"
-  - "SpreedlySecurity (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.7.0`)"
-  - "SpreedlyStripeAPM (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.7.0`)"
-  - "SpreedlyStripeRadar (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.7.0`)"
-  - "SpreedlyUI (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.7.0`)"
+  - "SpreedlyClickToPay (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.8.0`)"
+  - "SpreedlyCore (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.8.0`)"
+  - "SpreedlySecurity (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.8.0`)"
+  - "SpreedlyStripeAPM (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.8.0`)"
+  - "SpreedlyStripeRadar (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.8.0`)"
+  - "SpreedlyUI (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.8.0`)"
   - StripePaymentSheet (~> 25.0)
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
   trunk:
     - Braintree
+    - PayPalRisk
     - SocketRocket
     - StripeApplePay
     - StripeCore
@@ -2273,7 +2276,7 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-screens"
   SpreedlyBraintree:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlyBraintreeAPM:
     :path: "../node_modules/@spreedly/react-native-checkout-braintree-apm"
   SpreedlyCheckout:
@@ -2286,22 +2289,22 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@spreedly/react-native-checkout-stripe-radar"
   SpreedlyClickToPay:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlyCore:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlySecurity:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlyStripeAPM:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlyStripeRadar:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlyUI:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   Yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
@@ -2311,29 +2314,29 @@ CHECKOUT OPTIONS:
     :git: https://bitbucket.org/forter-mobile/forter-ios.git
   SpreedlyBraintree:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlyClickToPay:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlyCore:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlySecurity:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlyStripeAPM:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlyStripeRadar:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
   SpreedlyUI:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
-    :tag: 1.7.0
+    :tag: 1.8.0
 
 SPEC CHECKSUMS:
   boost: 7e761d76ca2ce687f7cc98e698152abd03a18f90
-  Braintree: 7faff0834394bc38d9d1f20b9cab4be29878fd46
+  Braintree: dfd9d6808c6b0c0902035b51e1cef46b1c450dca
   DoubleConversion: cb417026b2400c8f53ae97020b2be961b59470cb
   fast_float: 06eeec4fe712a76acc9376682e4808b05ce978b6
   FBLazyVector: 84b955f7b4da8b895faf5946f73748267347c975
@@ -2341,6 +2344,7 @@ SPEC CHECKSUMS:
   Forter3DS: eea2ad8874ccd03cfa29f6c772f2ca392519990a
   glog: 5683914934d5b6e4240e497e0f4a3b42d1854183
   hermes-engine: 314be5250afa5692b57b4dd1705959e1973a8ebe
+  PayPalRisk: 74996406dbc869408528c95df1e5304dd5f1b6b8
   RCT-Folly: e78785aa9ba2ed998ea4151e314036f6c49e6d82
   RCTDeprecation: 83ffb90c23ee5cea353bd32008a7bca100908f8c
   RCTRequired: eb7c0aba998009f47a540bec9e9d69a54f68136e
@@ -2408,18 +2412,18 @@ SPEC CHECKSUMS:
   RNGestureHandler: 8fed246f57afc899dff3e34c7853a59d84783d58
   RNScreens: f38464ec1e83bda5820c3b05ccf4908e3841c5cc
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  SpreedlyBraintree: e1f61a2cee291e2826731e36f4698b48429e0e9e
-  SpreedlyBraintreeAPM: ac5e1f5fc0aadde2a664a5bdf03b8056a1f0676b
-  SpreedlyCheckout: 10c11bebf39afe6bd341048a3c7b81a8997aade7
-  SpreedlyCheckoutClickToPay: 9aee186e2f80a50347bbd63da31a6f880f42bda6
-  SpreedlyCheckoutStripeAPM: 20055d2cec8f2152495ae5e589bb84abcdce4389
-  SpreedlyCheckoutStripeRadar: 795e602ef0b11f1b417f842cdbe50ae89504166e
-  SpreedlyClickToPay: 6abaa8f9a397bd613efc47c1010679639a6a11e8
-  SpreedlyCore: 7be01e6db375e5fa0ad8c2a8d75de2ac0495731e
-  SpreedlySecurity: 6d80c6c241e812a553cc5eacd68dcd54cd925677
-  SpreedlyStripeAPM: f31b5b67a4d4dd916b359a30c7d721897338ba03
-  SpreedlyStripeRadar: 6889769e901c0530170042efbd09568f38e06008
-  SpreedlyUI: 3fa6cf5dd22c71109b960dca1154113c006a45c7
+  SpreedlyBraintree: f8fd3156c22a1dca80b817e2ca08f09e42f484d2
+  SpreedlyBraintreeAPM: a265dc7204ef006c312a71daf6b4df0d96b1c828
+  SpreedlyCheckout: 2cbb3f879044825aa2c2e39eed073979195d6fef
+  SpreedlyCheckoutClickToPay: 43e6da6bb0375088ee9219e524acc926d69602bb
+  SpreedlyCheckoutStripeAPM: 4a361ca4df8370b890c7dccfa8dd0bd5f00d17b0
+  SpreedlyCheckoutStripeRadar: 362b81de77f7e33ca33b6ee6a3581b6bd5d65085
+  SpreedlyClickToPay: db59b107fd699ce8cf8b57640a3dbd5a06f5e372
+  SpreedlyCore: 52f6065e3cd0b4f16d1094a4a9bc44d495d791ab
+  SpreedlySecurity: f060d6fa8441d61abfd9e7989d692f12b4602bf6
+  SpreedlyStripeAPM: 4f42f159f207b42342cce8e1d167b83af0882250
+  SpreedlyStripeRadar: db1e4b689b42c62df98845ae731e24c3cab6c05d
+  SpreedlyUI: 2fed461b2e1475f4809eed190a00dfb16f38039a
   StripeApplePay: 7b1b6e86eb75be5d4bcf109c34224adf38000fe2
   StripeCore: 60849de0ae448eb9a7ed4ee8208acce78832b255
   StripePayments: befce228ec3545503c6ac54603b7e5a7cdb01a06
