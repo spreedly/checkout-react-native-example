@@ -50,6 +50,13 @@ The SDK sends operational telemetry to **Datadog**, which processes it on behalf
 
 For App Store and Google Play privacy disclosures, see the [iOS Privacy Guide](ios_privacy_guide.md#part-2-app-store-connect-privacy-labels) and the [Android Data Safety Guide](android_data_safety_guide.md#2-sdk-diagnostic-telemetry).
 
+### Apple Pay (iOS, optional package)
+
+- The Wallet card never reaches your app or JavaScript: the Spreedly iOS SDK vaults Apple's payment token with Spreedly and your app receives only the Spreedly payment method token
+- Contact fields the shopper approves in Apple's sheet (only those your configuration asks for) are sent to Spreedly with the token and stored on the payment method
+- Saved contacts you pass to prefill the sheet go to Apple only
+- See [Apple Pay Guide — Privacy and data handling](apple_pay_guide.md#privacy-and-data-handling)
+
 ### Third-Party Sharing
 
 **Recipients:**

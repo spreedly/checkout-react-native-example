@@ -2058,40 +2058,40 @@
   dependencies:
     "@sinonjs/commons" "^3.0.0"
 
-"@spreedly/react-native-checkout-braintree-apm@1.5.0":
-  version "1.5.0"
-  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-braintree-apm/1.5.0/8a1e3e1e68e02b8b4612552229e9048230598519#8a1e3e1e68e02b8b4612552229e9048230598519"
-  integrity sha512-ve5W0vQ1LnUy18+ztzMon5E8KmNVMcclmlcVqSPuGPWFtxFVEl/TlA8T2gkB25fX4c9MjIwmMHu67/RcWyiB/A==
+"@spreedly/react-native-checkout-braintree-apm@1.6.0":
+  version "1.6.0"
+  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-braintree-apm/1.6.0/bb24c23488015fcf539350c5755ae2cdd877cc9b#bb24c23488015fcf539350c5755ae2cdd877cc9b"
+  integrity sha512-ebiCvTwzq0cZOP+gp6KG02Rb58fvRhiPEUGrcp4BTy/NjHaqFbBGx/GMpnVgCIr4B660R0ZhGDxFK2buGThZow==
 
-"@spreedly/react-native-checkout-click-to-pay@1.5.0":
-  version "1.5.0"
-  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-click-to-pay/1.5.0/f185dc1e6cafddcc2a2e3063ba67dad971205505#f185dc1e6cafddcc2a2e3063ba67dad971205505"
-  integrity sha512-0uOPv2qCV5gbbnPQ21y++hufjZ9GFThPQyCx1X1GiKlbATrhtythBOz/sAU7mHETrsc3fhRU/fME2/ieQacY4A==
+"@spreedly/react-native-checkout-click-to-pay@1.6.0":
+  version "1.6.0"
+  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-click-to-pay/1.6.0/9cd1332eff64870632de3c9e34bc346fe4cd986b#9cd1332eff64870632de3c9e34bc346fe4cd986b"
+  integrity sha512-Inq/MyzGA/xniPs+aG6TvPKU0QRR6iPi3DwYLJReA/26lQ/VW8UTUi9OFPVsqQ2O0Y9rQpz9Q41rTvxlQRJwTA==
 
-"@spreedly/react-native-checkout-google-pay@1.5.0":
-  version "1.5.0"
-  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-google-pay/1.5.0/164a37726214f6f927ef15878a68bd6e5b46d873#164a37726214f6f927ef15878a68bd6e5b46d873"
-  integrity sha512-eqJ3fcNP4pS3vOnCTuAbFzUWNmMz5hzYOL43oRlYiEtnH+ajS27d38zkPf/kFWoopxvwAwYUgZTGzO03YYbYsw==
+"@spreedly/react-native-checkout-google-pay@1.6.0":
+  version "1.6.0"
+  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-google-pay/1.6.0/82ce1ff30d05eb6da722b2bc96041058edb27f66#82ce1ff30d05eb6da722b2bc96041058edb27f66"
+  integrity sha512-yjOfRuxA4J5fqYPYYH9qSSVGgVxnDrczG8XuyYE9BsxeVRhTywRZnsKqwBqocLJOLY3qF5534xO2VIUE13fWDA==
 
-"@spreedly/react-native-checkout-stripe-apm@1.5.0":
-  version "1.5.0"
-  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-stripe-apm/1.5.0/f68f5466cdc09975d6c15d22ef73d01804ad770f#f68f5466cdc09975d6c15d22ef73d01804ad770f"
-  integrity sha512-nG4fAhZ7XEMjGjohR3SMo0bL1eUJutJU4ePPsYz9jAaVody0sBFLN6k6qSRMV3ofGPyNZ+sSqTUV9xv9WilplQ==
+"@spreedly/react-native-checkout-stripe-apm@1.6.0":
+  version "1.6.0"
+  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-stripe-apm/1.6.0/bbb5d4c612d250fc29b7467aea64ca1b4f3d9094#bbb5d4c612d250fc29b7467aea64ca1b4f3d9094"
+  integrity sha512-o2c72d0Y5OIKMbtt5xywCZ3cOVaR7FBLikQCKRJxCRYN80rPK7sG912QeiTonuDcU8o1udczJ24FTTM8Ji3J5g==
 
-"@spreedly/react-native-checkout-stripe-radar@1.5.0":
-  version "1.5.0"
-  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-stripe-radar/1.5.0/2e01de1483bdee2d98bd4c31e8074e8d3c8daff9#2e01de1483bdee2d98bd4c31e8074e8d3c8daff9"
-  integrity sha512-ibPNOvn+QQ0Ru/55naa4+mO4dFKDd7FLI0+jFHwjG+Tq4FtfZkU620TVMnSpj6ZgSUZ3km1LSBgqgtls2L63Ug==
+"@spreedly/react-native-checkout-stripe-radar@1.6.0":
+  version "1.6.0"
+  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-stripe-radar/1.6.0/f8348b8cb469669539e2b3eb563b51a8c1222f9e#f8348b8cb469669539e2b3eb563b51a8c1222f9e"
+  integrity sha512-CPFj4aXTlQ2eUKKTT6UOmeH7ZwyPoCGejkd1T2rwIVFyboWohfG3Gemoh3NtjEdOz8q4Dx75cek5MOMFr2BFwg==
 
-"@spreedly/react-native-checkout-threeds@1.5.0":
-  version "1.5.0"
-  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-threeds/1.5.0/e602dd471edc8ae709a052ed13c98a076bd30f95#e602dd471edc8ae709a052ed13c98a076bd30f95"
-  integrity sha512-EzZSOtlCEZ7xFfki7qWuwVCQhrtABrVhF8Njn0y4d0DPZRS/+g194ZXqe0EG9M+CxyyP14uY8C0T8UtryGSbWA==
+"@spreedly/react-native-checkout-threeds@1.6.0":
+  version "1.6.0"
+  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout-threeds/1.6.0/c9a3fde1e688ce03ba749ce1ba592694ac978a55#c9a3fde1e688ce03ba749ce1ba592694ac978a55"
+  integrity sha512-+/TwYMb+Iyrqaip+be35hCWx2qM+tgnPKwGdh0DBaz1rgxbQHgZVetmvQ789d/MiThqArYndsiuQjxQnY+QI4w==
 
-"@spreedly/react-native-checkout@1.5.0":
-  version "1.5.0"
-  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout/1.5.0/122f84a349446936a9e89a7776e74189992640b7#122f84a349446936a9e89a7776e74189992640b7"
-  integrity sha512-yZ3xkgKqMnV6RzJ6mwHbU3+s+ho6swnpYkpFrCmTnZnbB1XKZyR8QpZ4Dr/D2nQWeSCl4SAZyXJ9CyTZEBY3Xw==
+"@spreedly/react-native-checkout@1.6.0":
+  version "1.6.0"
+  resolved "https://npm.pkg.github.com/download/@spreedly/react-native-checkout/1.6.0/58d80c825b6ca094923579f7132fb5ef9b48f7b8#58d80c825b6ca094923579f7132fb5ef9b48f7b8"
+  integrity sha512-FTzX2/EweVzH9wpnKnDI3piVneKacMMQ3bxV0oRWXTty9iOrA2X2kCAprvN8V5XQovIvTfBnAzae/dH86Bsb6Q==
 
 "@types/babel__core@^7.1.14":
   version "7.20.5"

@@ -23,6 +23,15 @@ import AchBankAccountScreen from '../screens/achBankAccountScreen/AchBankAccount
 import AchBankAccountCustomFormScreen from '../screens/achBankAccountCustomFormScreen/AchBankAccountCustomFormScreen';
 import ClickToPayScreen from '../screens/clickToPayScreen/ClickToPayScreen';
 import GooglePayScreen from '../screens/googlePayScreen/GooglePayScreen';
+import ApplePayHubScreen from '../screens/applePayScreen/ApplePayHubScreen';
+import {
+  ApplePayOneTimeScreen,
+  ApplePayRecurringScreen,
+} from '../screens/applePayScreen/ApplePayDropInCheckoutScreen';
+import ApplePayButtonOnlyScreen from '../screens/applePayScreen/ApplePayButtonOnlyScreen';
+import ApplePayButtonThemeScreen from '../screens/applePayScreen/ApplePayButtonThemeScreen';
+import ApplePayConfigureScreen from '../screens/applePayScreen/ApplePayConfigureScreen';
+import ApplePayCountriesScreen from '../screens/applePayScreen/ApplePayCountriesScreen';
 
 // Define navigation param types
 export type RootStackParamList = {
@@ -43,6 +52,13 @@ export type RootStackParamList = {
   BraintreePayment: undefined;
   ClickToPayPayment: undefined;
   GooglePayPayment: undefined;
+  ApplePayPayment: undefined;
+  ApplePayOneTime: undefined;
+  ApplePayButtonOnly: undefined;
+  ApplePayRecurring: undefined;
+  ApplePayButtonTheme: undefined;
+  ApplePayConfigure: { supportedCountries?: string[] } | undefined;
+  ApplePayCountries: { sourceKey: string; selected: string[] };
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -199,6 +215,55 @@ const AppNavigator: React.FC = () => {
           component={GooglePayScreen}
           options={{
             title: 'Google Pay',
+          }}
+        />
+        <Stack.Screen
+          name="ApplePayPayment"
+          component={ApplePayHubScreen}
+          options={{
+            title: 'Apple Pay',
+          }}
+        />
+        <Stack.Screen
+          name="ApplePayOneTime"
+          component={ApplePayOneTimeScreen}
+          options={{
+            title: 'One-time Payment',
+          }}
+        />
+        <Stack.Screen
+          name="ApplePayButtonOnly"
+          component={ApplePayButtonOnlyScreen}
+          options={{
+            title: 'Button Only',
+          }}
+        />
+        <Stack.Screen
+          name="ApplePayRecurring"
+          component={ApplePayRecurringScreen}
+          options={{
+            title: 'Recurring Payment',
+          }}
+        />
+        <Stack.Screen
+          name="ApplePayButtonTheme"
+          component={ApplePayButtonThemeScreen}
+          options={{
+            title: 'Button & Theme',
+          }}
+        />
+        <Stack.Screen
+          name="ApplePayConfigure"
+          component={ApplePayConfigureScreen}
+          options={{
+            title: 'Configure & Try',
+          }}
+        />
+        <Stack.Screen
+          name="ApplePayCountries"
+          component={ApplePayCountriesScreen}
+          options={{
+            title: 'Card-issuing countries',
           }}
         />
       </Stack.Navigator>

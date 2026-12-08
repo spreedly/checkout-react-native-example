@@ -1,5 +1,27 @@
 # CHANGELOG
 
+## [1.6.0] - 2026-12-07
+
+### Added
+
+- **Apple Pay (iOS only)** — new optional package `@spreedly/react-native-checkout-apple-pay`, wrapping the iOS SDK's `SpreedlyApplePay` module (iOS SDK 1.8.0): `ApplePayButton` (Apple's official button + sheet with the required `signedAuth` (fresh signed auth for every attempt) and `processPayment` (server charge), optional `prepareForPresentation`, field errors on decline, pending / status-unknown handling), `ApplePaySetUpButton`, availability checks, `openWalletSetup`, subscriptions (merchant tokens), and an Apple Pay row in the card drop-in (`ApplePay.setDropInWallet`). No-op on Android. See the [Apple Pay guide](guides/apple_pay_guide.md).
+- Core ships `scripts/SpreedlyApplePay.podspec`, which installs the prebuilt `SpreedlyApplePay.xcframework` from the same `checkout-ios-package` release as the other Spreedly pods (the iOS SDK publishes Apple Pay for Swift Package Manager only). `init_spreedly_checkout_pods()` uses it automatically when the Apple Pay package is installed.
+- On iOS, `paymentBottomSheet` `walletDividerLabel` (Android-only in 1.5.0) now also sets the divider text above the Apple Pay row, and the new iOS option `dismissOnWalletButtonSuccess` controls whether the sheet closes after an Apple Pay success. The embedded `PaymentBottomSheet` gets a `walletDividerLabel` prop (iOS).
+- `onPaymentBottomSheetResult` results from the drop-in's Apple Pay row carry `isWalletPayment: true`, kept on `mapPaymentResult`'s `success` outcome (already charged by `processPayment`: don't charge again); payment results carry `isApplePayMerchantToken` / `applePayMerchantTokenIdentifier` (completed) and `isStatusUnknown` (failed); payment method responses carry `mpan_metadata` (iOS Apple Pay).
+
+### Changed
+
+- `FinalPaymentResult` / `PaymentResultRN` gain a `pending` status, and `mapPaymentResult` a `{ kind: 'pending' }` outcome (iOS wallet checkouts only). If you `switch` exhaustively on `status` or `kind` in TypeScript, add a `pending` case. The modal payment sheet stays open while a wallet payment is pending.
+
+### Native SDK Versions
+
+| Platform | SDK                    | Version |
+| -------- | ---------------------- | ------- |
+| Android  | checkout-android-maven | 1.6.0   |
+| iOS      | checkout-ios-package   | 1.8.0   |
+
+---
+
 ## [1.5.0] - 2026-12-01
 
 ### Fixed
@@ -65,7 +87,7 @@
 
 - Chore: missing phase-1 custom validation option added
 - Fix: XCode 27 simulator configurations and security alerts
-- Fix: App distribution workflow fix and ios min deployment target set to 16
+- Fix: App distribution workflow fix and ios min deployment target set to 15
 
 ### Native SDK Versions
 

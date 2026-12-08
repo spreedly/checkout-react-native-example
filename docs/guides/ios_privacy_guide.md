@@ -99,6 +99,8 @@ App Store privacy labels cover data collected by the third-party SDKs an app inc
 
 Telemetry is on by default. If you turn it off with `SpreedlyCore.setDatadogLogLevel(LogLevel.NONE)` before `initSdk` (see [Telemetry and logging](integration_guide.md#telemetry-and-logging)), the SDK no longer collects the Diagnostics and Usage Data types above. Datadog may record the IP address of the upload.
 
+**Apple Pay (optional `@spreedly/react-native-checkout-apple-pay`).** If your Apple Pay configuration asks the sheet for contact fields (`requiredBillingContactFields` / `requiredShippingContactFields`: name, postal address, email, phone), the contact details the shopper approves are sent to Spreedly with the payment token and stored on the payment method. Declare them as **Contact Info** (Name, Email Address, Phone Number, Physical Address) for App Functionality. Saved contacts you pass as `billingContact` / `shippingContact` go to Apple only; the SDK doesn't log them or send them to Spreedly. The `SpreedlyApplePay` framework ships its own privacy manifest. See the [Apple Pay guide](apple_pay_guide.md#privacy-and-data-handling).
+
 ### Section 2: Third Parties
 
 Data the SDK sends to Spreedly is declared as collected data in Section 1. Payment data goes to Spreedly for tokenization ([Spreedly Privacy Policy](https://www.spreedly.com/privacy)); diagnostic telemetry goes to Datadog, which processes it on Spreedly's behalf.

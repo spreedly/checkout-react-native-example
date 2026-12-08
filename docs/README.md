@@ -19,6 +19,7 @@
 | [Stripe Radar](guides/stripe-radar.md)                                              | Headless Stripe Radar session collection                                 |
 | [Braintree Payments](guides/braintree_payment_guide.md)                             | PayPal and Venmo via Braintree                                           |
 | [Google Pay](guides/google_pay_guide.md)                                            | Google Pay with Google's branded button (Android only, not on iOS)       |
+| [Apple Pay](guides/apple_pay_guide.md)                                              | iOS only: Apple Pay button, Set Up button and card drop-in row           |
 | [EBANX Payments](guides/ebanx_payment_guide.md)                                     | EBANX alternative payment methods                                        |
 | [Android Data Safety](guides/android_data_safety_guide.md)                          | Android data safety declarations and requirements                        |
 | [iOS Privacy](guides/ios_privacy_guide.md)                                          | iOS privacy manifest and App Store requirements                          |

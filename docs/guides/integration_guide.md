@@ -133,6 +133,9 @@ yarn add @spreedly/react-native-checkout-threeds
 
 # Google Pay: Android only, not available on iOS (safe to install; it does nothing on iOS).
 yarn add @spreedly/react-native-checkout-google-pay
+
+# iOS Apple Pay only (no-op on Android). See the Apple Pay guide.
+yarn add @spreedly/react-native-checkout-apple-pay
 ```
 
 > **Android:** `checkout-threeds` pulls in Forter's `forter3ds` native SDK. You must set `FORTER_USERNAME` and `FORTER_PASSWORD` before running Gradle sync/build — see [Android 3DS Maven credentials](#android-3ds-maven-credentials).

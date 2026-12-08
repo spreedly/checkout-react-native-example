@@ -217,6 +217,17 @@ See [ACH Bank Account Guide](ach_bank_account_guide.md) for the full integration
 
 See [Stripe Radar Guide](stripe-radar.md) for the full integration.
 
+### Apple Pay (iOS)
+
+1. Install `@spreedly/react-native-checkout-apple-pay`, enable the Apple Pay capability with your Merchant ID, and upload the Spreedly processing certificate
+2. Initialize core with `SpreedlyCore.initSdk()`
+3. On a Spreedly Test gateway, set `testCardNumber` in the Apple Pay configuration (testing builds only): `4111 1111 1111 1111` succeeds, `4012 8888 8888 1881` is declined
+4. Pay on a **physical device** signed in to an Apple sandbox tester; the Simulator never returns a payment token
+5. Verify `signedAuth` runs for each attempt, `processPayment` receives `paymentMethodToken`, and `onPaymentResult` ends in `completed`
+6. In the card drop-in, verify the Apple Pay row's `completed` result arrives with `isWalletPayment: true` and is not charged again
+
+See [Apple Pay Guide](apple_pay_guide.md#testing) for the full integration.
+
 ## Testing Error Scenarios
 
 ### Trigger Common Errors

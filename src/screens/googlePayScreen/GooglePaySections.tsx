@@ -6,7 +6,6 @@ import {
   BUTTON_TYPES,
   CARD_NETWORKS,
   CHECKOUT_OPTIONS,
-  ENVIRONMENTS,
   GOOGLE_PAY_PRODUCTS,
   ISSUER_MODES,
   PAYMENT_TYPES,
@@ -18,7 +17,6 @@ import {
   dateTimeFromNow,
   newTransactionId,
   selectedProduct,
-  withEnvironment,
   withPaymentType,
   withProduct,
   type GooglePayForm,
@@ -70,14 +68,10 @@ export default function GooglePaySections(props: SectionProps) {
     <>
       <ProductSection {...props} />
       <PaymentTypeSection {...props} />
-      <EnvironmentSection {...props} />
       <TransactionSection {...props} />
       <CardsSection {...props} />
       <ExtraDataSection {...props} />
       <MetadataSection {...props} />
-      {props.form.environment === 'PRODUCTION' && (
-        <TestCardSection {...props} />
-      )}
       <ButtonSection {...props} />
     </>
   );
@@ -274,25 +268,6 @@ function RecurringFields({
         testID="gpay-mit-intro-end"
       />
     </>
-  );
-}
-
-function EnvironmentSection({ styles, form, onChange }: SectionProps) {
-  return (
-    <SectionCard
-      styles={styles}
-      title="Environment"
-      testID="gpay-section-environment"
-    >
-      <ChoiceRow
-        styles={styles}
-        label="Google Pay environment"
-        options={ENVIRONMENTS}
-        selected={form.environment}
-        onSelect={(value) => onChange((f) => withEnvironment(f, value))}
-        testID="gpay-environment"
-      />
-    </SectionCard>
   );
 }
 
@@ -635,32 +610,6 @@ function MetadataSection({ styles, form, issues, onChange }: SectionProps) {
           }))
         }
         testID="gpay-add-metadata"
-      />
-    </SectionCard>
-  );
-}
-
-function TestCardSection({ styles, form, issues, onChange }: SectionProps) {
-  return (
-    <SectionCard
-      styles={styles}
-      title="Test card number"
-      initiallyOpen={false}
-      hasError={!!issues.testCardNumber}
-      hint="Only with PRODUCTION, and only in a debuggable build: replaces a real Google Pay card's payload so no real card reaches a sandbox gateway. Never use it with Google's test card suite."
-      testID="gpay-section-test-card"
-    >
-      <GooglePayTextField
-        styles={styles}
-        label="Test card number"
-        value={form.testCardNumber}
-        error={issues.testCardNumber}
-        keyboardType="number-pad"
-        secureTextEntry
-        onChangeText={(value) =>
-          onChange((f) => ({ ...f, testCardNumber: value }))
-        }
-        testID="gpay-test-card-number"
       />
     </SectionCard>
   );
