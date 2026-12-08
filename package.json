@@ -17,6 +17,7 @@
     "@spreedly/react-native-checkout-braintree-apm": "1.6.0",
     "@spreedly/react-native-checkout-click-to-pay": "1.6.0",
     "@spreedly/react-native-checkout-google-pay": "1.6.0",
+    "@spreedly/react-native-checkout-apple-pay": "1.6.0",
     "@spreedly/react-native-checkout-stripe-apm": "1.6.0",
     "@spreedly/react-native-checkout-stripe-radar": "1.6.0",
     "@spreedly/react-native-checkout-threeds": "1.6.0",

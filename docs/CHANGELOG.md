@@ -87,7 +87,7 @@
 
 - Chore: missing phase-1 custom validation option added
 - Fix: XCode 27 simulator configurations and security alerts
-- Fix: App distribution workflow fix and ios min deployment target set to 15
+- Fix: App distribution workflow fix and ios min deployment target set to 16
 
 ### Native SDK Versions
 
