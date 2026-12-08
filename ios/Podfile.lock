@@ -1347,9 +1347,9 @@ PODS:
     - React-jsiexecutor
     - React-RCTFBReactNativeSpec
     - ReactCommon/turbomodule/core
-  - react-native-config (1.6.1):
-    - react-native-config/App (= 1.6.1)
-  - react-native-config/App (1.6.1):
+  - react-native-config (1.7.2):
+    - react-native-config/App (= 1.7.2)
+  - react-native-config/App (1.7.2):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1373,7 +1373,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - react-native-safe-area-context (5.8.0):
+  - react-native-safe-area-context (5.11.1):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1388,8 +1388,8 @@ PODS:
     - React-hermes
     - React-ImageManager
     - React-jsi
-    - react-native-safe-area-context/common (= 5.8.0)
-    - react-native-safe-area-context/fabric (= 5.8.0)
+    - react-native-safe-area-context/common (= 5.11.1)
+    - react-native-safe-area-context/fabric (= 5.11.1)
     - React-NativeModulesApple
     - React-RCTFabric
     - React-renderercss
@@ -1399,7 +1399,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - react-native-safe-area-context/common (5.8.0):
+  - react-native-safe-area-context/common (5.11.1):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1423,7 +1423,7 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - react-native-safe-area-context/fabric (5.8.0):
+  - react-native-safe-area-context/fabric (5.11.1):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1846,9 +1846,13 @@ PODS:
     - ReactCommon/turbomodule/core
     - Yoga
   - SocketRocket (0.7.1)
+  - SpreedlyApplePay (1.8.0):
+    - SpreedlyCore (= 1.8.0)
+    - SpreedlySecurity (= 1.8.0)
+    - SpreedlyUI (= 1.8.0)
   - SpreedlyBraintree (1.8.0):
     - SpreedlyCore
-  - SpreedlyBraintreeAPM (1.5.0):
+  - SpreedlyBraintreeAPM (1.6.0):
     - Braintree (~> 7.0)
     - DoubleConversion
     - glog
@@ -1876,7 +1880,7 @@ PODS:
     - SpreedlyCore
     - SpreedlySecurity
     - Yoga
-  - SpreedlyCheckout (1.5.0):
+  - SpreedlyCheckout (1.6.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1903,7 +1907,36 @@ PODS:
     - SpreedlySecurity
     - SpreedlyUI
     - Yoga
-  - SpreedlyCheckoutClickToPay (1.5.0):
+  - SpreedlyCheckoutApplePay (1.6.0):
+    - DoubleConversion
+    - glog
+    - hermes-engine
+    - RCT-Folly (= 2024.11.18.00)
+    - RCTRequired
+    - RCTTypeSafety
+    - React-Core
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-hermes
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - SpreedlyApplePay
+    - SpreedlyCheckout
+    - SpreedlyCore
+    - SpreedlySecurity
+    - SpreedlyUI
+    - Yoga
+  - SpreedlyCheckoutClickToPay (1.6.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1930,7 +1963,7 @@ PODS:
     - SpreedlyCore
     - SpreedlySecurity
     - Yoga
-  - SpreedlyCheckoutStripeAPM (1.5.0):
+  - SpreedlyCheckoutStripeAPM (1.6.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1958,7 +1991,7 @@ PODS:
     - SpreedlyStripeAPM
     - StripePaymentSheet (~> 25.0)
     - Yoga
-  - SpreedlyCheckoutStripeRadar (1.5.0):
+  - SpreedlyCheckoutStripeRadar (1.6.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -2097,9 +2130,11 @@ DEPENDENCIES:
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
   - RNScreens (from `../node_modules/react-native-screens`)
+  - "SpreedlyApplePay (from `../node_modules/@spreedly/react-native-checkout/scripts/SpreedlyApplePay.podspec`)"
   - "SpreedlyBraintree (from `git@github.com:spreedly/checkout-ios-package.git`, tag `1.8.0`)"
   - "SpreedlyBraintreeAPM (from `../node_modules/@spreedly/react-native-checkout-braintree-apm`)"
   - "SpreedlyCheckout (from `../node_modules/@spreedly/react-native-checkout`)"
+  - "SpreedlyCheckoutApplePay (from `../node_modules/@spreedly/react-native-checkout-apple-pay`)"
   - "SpreedlyCheckoutClickToPay (from `../node_modules/@spreedly/react-native-checkout-click-to-pay`)"
   - "SpreedlyCheckoutStripeAPM (from `../node_modules/@spreedly/react-native-checkout-stripe-apm`)"
   - "SpreedlyCheckoutStripeRadar (from `../node_modules/@spreedly/react-native-checkout-stripe-radar`)"
@@ -2274,6 +2309,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-gesture-handler"
   RNScreens:
     :path: "../node_modules/react-native-screens"
+  SpreedlyApplePay:
+    :podspec: "../node_modules/@spreedly/react-native-checkout/scripts/SpreedlyApplePay.podspec"
   SpreedlyBraintree:
     :git: "git@github.com:spreedly/checkout-ios-package.git"
     :tag: 1.8.0
@@ -2281,6 +2318,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@spreedly/react-native-checkout-braintree-apm"
   SpreedlyCheckout:
     :path: "../node_modules/@spreedly/react-native-checkout"
+  SpreedlyCheckoutApplePay:
+    :path: "../node_modules/@spreedly/react-native-checkout-apple-pay"
   SpreedlyCheckoutClickToPay:
     :path: "../node_modules/@spreedly/react-native-checkout-click-to-pay"
   SpreedlyCheckoutStripeAPM:
@@ -2376,8 +2415,8 @@ SPEC CHECKSUMS:
   React-logger: 8edfcedc100544791cd82692ca5a574240a16219
   React-Mapbuffer: c3f4b608e4a59dd2f6a416ef4d47a14400194468
   React-microtasksnativemodule: 054f34e9b82f02bd40f09cebd4083828b5b2beb6
-  react-native-config: fcc39ea4d7b84798b040cba42c5040e7cbbd4c83
-  react-native-safe-area-context: e354f66d5a6d5994506d5a8c5f989856313b177e
+  react-native-config: bdc1578b4807091da52b925b59d1e2554164c22a
+  react-native-safe-area-context: fb9e2cdb7c2df52f3fd510a9828349a8f502694d
   React-NativeModulesApple: 2c4377e139522c3d73f5df582e4f051a838ff25e
   React-oscompat: ef5df1c734f19b8003e149317d041b8ce1f7d29c
   React-perflogger: 9a151e0b4c933c9205fd648c246506a83f31395d
@@ -2412,12 +2451,14 @@ SPEC CHECKSUMS:
   RNGestureHandler: 8fed246f57afc899dff3e34c7853a59d84783d58
   RNScreens: f38464ec1e83bda5820c3b05ccf4908e3841c5cc
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
+  SpreedlyApplePay: 427e8c666cf26c31628129eeb1fd9401fa9d4812
   SpreedlyBraintree: f8fd3156c22a1dca80b817e2ca08f09e42f484d2
-  SpreedlyBraintreeAPM: a265dc7204ef006c312a71daf6b4df0d96b1c828
-  SpreedlyCheckout: 2cbb3f879044825aa2c2e39eed073979195d6fef
-  SpreedlyCheckoutClickToPay: 43e6da6bb0375088ee9219e524acc926d69602bb
-  SpreedlyCheckoutStripeAPM: 4a361ca4df8370b890c7dccfa8dd0bd5f00d17b0
-  SpreedlyCheckoutStripeRadar: 362b81de77f7e33ca33b6ee6a3581b6bd5d65085
+  SpreedlyBraintreeAPM: 6bbe6a6ed067be838b5a6ad529b5db3cffc440ca
+  SpreedlyCheckout: a4d3ff890e29ac087827d450e81989222489952f
+  SpreedlyCheckoutApplePay: d7c781415a38658e3f8475bca2610a606788b521
+  SpreedlyCheckoutClickToPay: 0b97249330eabacaae155e3c2aee28ab3b9e099d
+  SpreedlyCheckoutStripeAPM: ef63f30917b0388f327c2d635fa5454a66a1f452
+  SpreedlyCheckoutStripeRadar: 6710054c244a6a147c3d57f8cd8468559baf9111
   SpreedlyClickToPay: db59b107fd699ce8cf8b57640a3dbd5a06f5e372
   SpreedlyCore: 52f6065e3cd0b4f16d1094a4a9bc44d495d791ab
   SpreedlySecurity: f060d6fa8441d61abfd9e7989d692f12b4602bf6

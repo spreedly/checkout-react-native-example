@@ -88,6 +88,10 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
     navigation.navigate('GooglePayPayment');
   };
 
+  const navigateToApplePay = () => {
+    navigation.navigate('ApplePayPayment');
+  };
+
   return (
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
@@ -291,6 +295,19 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
                   </Text>
                 </TouchableOpacity>
               )}
+              {Platform.OS === 'ios' ? (
+                <TouchableOpacity
+                  style={styles.card}
+                  onPress={navigateToApplePay}
+                  testID="card-apple-pay"
+                >
+                  <Text style={styles.cardTitle}>Apple Pay</Text>
+                  <Text style={styles.cardDescription}>
+                    Apple Pay button, Set Up button and card drop-in wallet row
+                    (physical device needed to pay)
+                  </Text>
+                </TouchableOpacity>
+              ) : null}
             </View>
           </View>
         </View>

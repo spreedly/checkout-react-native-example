@@ -25,6 +25,7 @@ The React Native Checkout SDK replaces WebView-based payment flows with:
 - Offsite payments (PayPal, Pix, Boleto, EBANX, and more)
 - Mastercard Click to Pay (`@spreedly/react-native-checkout-click-to-pay`)
 - Google Pay, Android only (`@spreedly/react-native-checkout-google-pay`)
+- Apple Pay, iOS only (`@spreedly/react-native-checkout-apple-pay`)
 - CVV recaching for saved cards
 - Screen capture protection (`ScreenSecurity`)
 - Built-in telemetry (Datadog; on by default, sensitive values sanitized, can be turned off — see [Telemetry and logging](../integration_guide.md#telemetry-and-logging))
@@ -353,6 +354,7 @@ These iFrame capabilities have no mobile equivalent (or are covered only under a
 | Stripe / Braintree APM               | [Stripe APM](../stripe_apm_guide.md) · [Braintree](../braintree_payment_guide.md) |
 | Offsite                              | [Offsite payments](../offsite_payments_guide.md)                                  |
 | Click to Pay                         | [Click to Pay Guide](../click_to_pay_guide.md)                                    |
+| Apple Pay (iOS)                      | [Apple Pay Guide](../apple_pay_guide.md)                                          |
 | Security / PCI                       | [Security](../security.md)                                                        |
 | Testing                              | [Testing Guide](../testing_guide.md)                                              |
 | Troubleshooting                      | [Integration Guide — Troubleshooting](../integration_guide.md#troubleshooting)    |
