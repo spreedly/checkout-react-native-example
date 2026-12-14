@@ -413,7 +413,7 @@ const AdditionalFieldsCheckoutScreen: React.FC<
           try {
             await retainCVV(mapped.token);
             setSaveCardForFuture(false);
-          } catch (error) {
+          } catch {
             console.error('Failed to retain CVV:');
           }
         }

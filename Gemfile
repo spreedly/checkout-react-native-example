@@ -9,6 +9,8 @@ gem 'activesupport', '>= 6.1.7.5', '!= 7.1.0'
 gem 'xcodeproj', '< 1.26.0'
 # Require a patched concurrent-ruby (previous <1.3.4 pin blocked security updates).
 gem 'concurrent-ruby', '>= 1.3.7'
+# Patched addressable (ReDoS and other advisories fixed in 2.10.0).
+gem 'addressable', '>= 2.10.0'
 # Patched JSON generator (heap buffer overflow / use-after-free on truncated streams).
 gem 'json', '>= 2.21.2'
 
