@@ -288,7 +288,7 @@ const PaymentBottomSheet: React.FC<PaymentBottomSheetProps> = ({}) => {
         options.darkTheme = getSelectedDarkConfigObject();
       }
       SpreedlyCore.paymentBottomSheet(options);
-    } catch (error) {
+    } catch {
       setErrorMessage('Failed to start payment bottom sheet');
     }
   };

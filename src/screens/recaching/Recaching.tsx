@@ -134,7 +134,7 @@ const Recaching: React.FC<RecachingProps> = ({}) => {
 
         const cards = await fetchPaymentMethods();
         setSavedCards(cards);
-      } catch (error) {
+      } catch {
         console.error('Failed to fetch payment methods:');
       } finally {
         setLoadingCards(false);

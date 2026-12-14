@@ -120,7 +120,7 @@ const ThreeDsScreen: React.FC<ThreeDsScreenProps> = () => {
         const paymentMethods = await fetchPaymentMethods();
         const cards = paymentMethods.map(mapPaymentMethodToCard);
         setSavedCards(cards);
-      } catch (error) {
+      } catch {
         setErrorMessage('Failed to load payment methods');
       } finally {
         setIsLoadingCards(false);

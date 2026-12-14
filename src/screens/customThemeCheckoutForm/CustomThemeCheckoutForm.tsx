@@ -132,7 +132,7 @@ const CustomThemeCheckoutForm: React.FC<CustomThemeCheckoutFormProps> = () => {
             try {
               await retainCVV(mapped.token);
               setSaveCardForFuture(false);
-            } catch (error) {
+            } catch {
               console.error('Failed to retain CVV:');
             }
           }

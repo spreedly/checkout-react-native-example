@@ -54,6 +54,7 @@
     "node": ">=18"
   },
   "resolutions": {
-    "@react-native-community/cli-platform-apple": "18.0.1"
+    "@react-native-community/cli-platform-apple": "18.0.1",
+    "fast-xml-parser": "^5.12.1"
   }
 }
